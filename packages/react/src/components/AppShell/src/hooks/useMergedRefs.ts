@@ -6,7 +6,21 @@ type Cleanup = () => void;
 type ConsumerRef<T> = React.Ref<T> | undefined;
 
 /** Callback refs may return a cleanup function from React 19 on. */
-const SUPPORTS_REF_CLEANUP = parseInt(React.version, 10) >= 19;
+const SUPPORTS_REF_CLEANUP = Number.parseInt(React.version, 10) >= 19;
+
+/** Sets a consumer ref; returns the cleanup a callback ref may hand back. */
+const assignRef = <T>(ref: ConsumerRef<T>, node: T | null): Cleanup | null => {
+  if (typeof ref === "function") {
+    const cleanup: unknown = ref(node);
+    return SUPPORTS_REF_CLEANUP && typeof cleanup === "function"
+      ? (cleanup as Cleanup)
+      : null;
+  }
+  if (ref) {
+    Object.assign(ref, { current: node });
+  }
+  return null;
+};
 
 /**
  * Attaches an internal callback ref and a consumer ref to the same element.
@@ -25,29 +39,16 @@ export const useMergedRefs = <T>(
   const cleanupRef = useRef<Cleanup | null>(null);
 
   const attach = useCallback((ref: ConsumerRef<T>, node: T) => {
-    if (typeof ref === "function") {
-      const cleanup = ref(node) as unknown;
-      cleanupRef.current =
-        SUPPORTS_REF_CLEANUP && typeof cleanup === "function"
-          ? (cleanup as Cleanup)
-          : null;
-    } else if (ref) {
-      const objectRef = ref as React.MutableRefObject<T | null>;
-      objectRef.current = node;
-    }
+    cleanupRef.current = assignRef(ref, node);
   }, []);
 
   const release = useCallback((ref: ConsumerRef<T>) => {
-    if (typeof ref === "function") {
-      if (cleanupRef.current) {
-        cleanupRef.current();
-        cleanupRef.current = null;
-      } else {
-        ref(null);
-      }
-    } else if (ref) {
-      const objectRef = ref as React.MutableRefObject<T | null>;
-      objectRef.current = null;
+    const cleanup = cleanupRef.current;
+    cleanupRef.current = null;
+    if (cleanup) {
+      cleanup();
+    } else {
+      assignRef(ref, null);
     }
   }, []);
 

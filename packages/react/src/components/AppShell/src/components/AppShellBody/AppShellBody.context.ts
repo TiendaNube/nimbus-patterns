@@ -33,6 +33,17 @@ export interface AppShellBodyContextValue {
 
 const noop = () => undefined;
 
+/** True when both reports describe the same chat state. */
+export const isSameChatReport = (
+  first: AppShellChatReport | null,
+  second: AppShellChatReport | null
+) => {
+  if (first === null || second === null) return first === second;
+  return (
+    first.expanded === second.expanded && first.fullWidth === second.fullWidth
+  );
+};
+
 export const AppShellBodyContext = createContext<AppShellBodyContextValue>({
   isNorteUi: false,
   isCardLayout: false,

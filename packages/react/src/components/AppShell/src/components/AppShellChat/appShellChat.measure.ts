@@ -12,7 +12,7 @@ export interface ChatLayoutMeasure {
   chatWidth: number;
 }
 
-const toPixels = (value: string) => parseFloat(value) || 0;
+const toPixels = (value: string) => Number.parseFloat(value) || 0;
 
 /**
  * Reads the layout facts that decide whether the chat and the content card

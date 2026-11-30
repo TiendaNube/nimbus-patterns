@@ -33,6 +33,48 @@ const PROBE_WRAPPER_STYLE: React.CSSProperties = {
   pointerEvents: "none",
 };
 
+/**
+ * Norte UI: the chat is a card with the same chrome as the content card,
+ * removed below `md`. Spacing comes from the AppShell.Body gap and padding
+ * instead of margins.
+ */
+const NORTE_UI_CARD_PROPS = {
+  backgroundColor: "neutral-background",
+  borderStyle: "solid",
+  borderWidth: { xs: "none", md: "1" },
+  borderColor: "neutral-surfaceHighlight",
+  borderRadius: { xs: "none", md: "3" },
+  overflow: "hidden",
+} as const;
+
+/** Full-width chat mode: shares the single Body cell with the hidden card. */
+const FULL_WIDTH_PROPS = {
+  position: "sticky",
+  height: "100%",
+  minWidth: "0",
+  top: "0",
+  gridArea: "1 / 1",
+} as const;
+
+const FULL_WIDTH_PLACEHOLDER_PROPS = {
+  minWidth: "0",
+  gridArea: "1 / 1",
+} as const;
+
+/**
+ * Norte UI card layout: the handle sits in the gap between the content card
+ * and the chat card. The negative margins cancel its width so the gap stays
+ * the same as without a handle.
+ */
+const CARD_HANDLE_STYLE: React.CSSProperties = {
+  display: "flex",
+  alignSelf: "stretch",
+  justifyContent: "center",
+  flexShrink: 0,
+  width: NORTE_UI_SHELL_GUTTER,
+  margin: `0 calc(-1 * ${NORTE_UI_SHELL_GUTTER})`,
+};
+
 const AppShellChat: React.FC<AppShellChatProps> = ({
   children,
   expanded: controlledExpanded,
@@ -118,16 +160,12 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
     }
   }, [isExpanded, measureBounds]);
 
+  /** `reportChat` does nothing outside a Norte UI AppShell.Body. */
   useEffect(() => {
-    if (!isNorteUi) return undefined;
     reportChat({ expanded: isExpanded, fullWidth });
-    return undefined;
-  }, [isNorteUi, reportChat, isExpanded, fullWidth]);
+  }, [reportChat, isExpanded, fullWidth]);
 
-  useEffect(() => {
-    if (!isNorteUi) return undefined;
-    return () => reportChat(null);
-  }, [isNorteUi, reportChat]);
+  useEffect(() => () => reportChat(null), [reportChat]);
 
   useEffect(() => {
     if (!isExpanded || typeof document === "undefined") return undefined;
@@ -169,28 +207,8 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
     p: "2",
   } as const;
 
-  /**
-   * Norte UI: the chat is a card with the same chrome as the content card,
-   * removed below `md`. Spacing comes from the AppShell.Body gap and padding
-   * instead of margins.
-   */
-  const norteUiCardProps = {
-    backgroundColor: "neutral-background",
-    borderStyle: "solid",
-    borderWidth: { xs: "none", md: "1" },
-    borderColor: "neutral-surfaceHighlight",
-    borderRadius: { xs: "none", md: "3" },
-    overflow: "hidden",
-  } as const;
-
-  /** Full-width chat mode: shares the single Body cell with the hidden card. */
-  const fullWidthProps = {
-    position: "sticky",
-    height: "100%",
-    minWidth: "0",
-    top: "0",
-    gridArea: "1 / 1",
-  } as const;
+  /** The chat takes the Body width and the content card is not displayed. */
+  const isFullWidthCard = isCardLayout && fullWidth;
 
   const gutter = belowMd ? "0px" : NORTE_UI_SHELL_GUTTER;
   const norteUiExpandedProps = {
@@ -203,51 +221,35 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
     height: `calc(100vh - ${safeParentTop}px - ${gutter})`,
   } as const;
 
-  const cardCollapsedProps = fullWidth
-    ? fullWidthProps
-    : { ...collapsedProps, py: undefined, mx: undefined };
-  const cardLayoutProps = portalMounted
-    ? { ...norteUiExpandedProps, ...norteUiCardProps }
-    : { ...cardCollapsedProps, ...norteUiCardProps };
+  const cardCollapsedProps = isFullWidthCard
+    ? FULL_WIDTH_PROPS
+    : collapsedProps;
+  const cardLayoutProps = {
+    ...(portalMounted ? norteUiExpandedProps : cardCollapsedProps),
+    ...NORTE_UI_CARD_PROPS,
+  };
   const baseProps = portalMounted ? expandedProps : collapsedProps;
   const activeProps = isCardLayout ? cardLayoutProps : baseProps;
 
   /** The handle has no panel edge to resize while the chat covers the Body. */
-  const showHandle = !isExpanded && !(isCardLayout && fullWidth);
-
-  /**
-   * Norte UI card layout: the handle sits in the gap between the content
-   * card and the chat card. The negative margins cancel its width so the gap
-   * stays the same as without a handle.
-   */
-  const cardHandle = (
-    <div
-      style={{
-        display: "flex",
-        alignSelf: "stretch",
-        justifyContent: "center",
-        flexShrink: 0,
-        width: NORTE_UI_SHELL_GUTTER,
-        margin: `0 calc(-1 * ${NORTE_UI_SHELL_GUTTER})`,
-      }}
-    >
-      {resizeHandle}
-    </div>
-  );
+  const showHandle = !isExpanded && !isFullWidthCard;
   const inlineOrCardHandle =
-    isCardLayout && resizeHandle ? cardHandle : resizeHandle;
+    isCardLayout && resizeHandle ? (
+      <div style={CARD_HANDLE_STYLE}>{resizeHandle}</div>
+    ) : (
+      resizeHandle
+    );
   const handle = showHandle ? inlineOrCardHandle : null;
 
-  const placeholderProps =
-    isCardLayout && fullWidth
-      ? ({ minWidth: "0", gridArea: "1 / 1" } as const)
-      : ({
-          maxWidth: collapsedWidth ?? DEFAULT_COLLAPSED_MAX_WIDTH,
-          minWidth: collapsedWidth ?? COLLAPSED_WIDTH,
-          flex: "1",
-          py: isCardLayout ? undefined : "2",
-          mx: isCardLayout ? undefined : "2",
-        } as const);
+  const placeholderProps = isFullWidthCard
+    ? FULL_WIDTH_PLACEHOLDER_PROPS
+    : ({
+        maxWidth: collapsedProps.maxWidth,
+        minWidth: collapsedProps.minWidth,
+        flex: "1",
+        py: collapsedProps.py,
+        mx: collapsedProps.mx,
+      } as const);
 
   const content = (
     <>

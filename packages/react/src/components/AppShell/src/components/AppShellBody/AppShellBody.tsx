@@ -19,6 +19,7 @@ import { useAppShellLayoutContext } from "../../contexts/AppShellLayoutContext";
 import {
   AppShellBodyContext,
   AppShellChatReport,
+  isSameChatReport,
 } from "./AppShellBody.context";
 import { AppShellBodyProps } from "./AppShellBody.types";
 
@@ -68,11 +69,7 @@ const NorteBody = forwardRef(
     const reportChat = useCallback(
       (report: AppShellChatReport | null) =>
         setChat((current) =>
-          current?.expanded === report?.expanded &&
-          current?.fullWidth === report?.fullWidth &&
-          !current === !report
-            ? current
-            : report
+          isSameChatReport(current, report) ? current : report
         ),
       []
     );
@@ -104,9 +101,7 @@ const NorteBody = forwardRef(
       const card = cardRef.current;
       if (!card) return;
       if (isCardHidden) {
-        if (hiddenScrollTop.current === null) {
-          hiddenScrollTop.current = card.scrollTop;
-        }
+        hiddenScrollTop.current ??= card.scrollTop;
         card.setAttribute("aria-hidden", "true");
         card.setAttribute("inert", "");
       } else {
