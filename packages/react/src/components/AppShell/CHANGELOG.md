@@ -2,15 +2,20 @@
 
 The AppShell component is the main outer frame of an application. It provides the basic architecture to build an application inside of our admin.
 
-## Unreleased (Norte UI approximation, Paths B + C)
+## Unreleased
 
 #### 🎉 New features
 
-- Added optional `resizeHandle` prop to `AppShell.Chat` to render a consumer-owned resize handle right before the chat panel. Under the Norte UI card layout it is placed in the gap between the content card and the chat card; in other themes it renders inline before the panel.
+- Added the Norte UI layout to `AppShell`, applied only under the `next-norteui` and `next-norteui-dark` themes. With a `menu`, the page content renders in a rounded content card that is the scroll container, and `AppShell.Chat` renders as a sibling card after it, even when nested in consumer wrappers. Below the `md` breakpoint both cards are edge to edge. ([#227](https://github.com/TiendaNube/nimbus-patterns/issues/227))
+- Added the full-width chat mode to the Norte UI card layout: below `md`, and from `md` when `AppShell.Body` cannot hold the chat beside a content card of at least 320px, the chat takes the Body width and the content card is not displayed. The page content stays mounted and keeps its state and scroll position. ([#227](https://github.com/TiendaNube/nimbus-patterns/issues/227))
+- Added optional `resizeHandle` prop to `AppShell.Chat` to render a consumer-owned resize handle right before the chat panel. It is not rendered while the chat is expanded or in the full-width chat mode. ([#227](https://github.com/TiendaNube/nimbus-patterns/issues/227))
+- `AppShell.Body` now forwards its `ref` to the Body element in every supported React version. ([#227](https://github.com/TiendaNube/nimbus-patterns/issues/227))
 
 #### 💡 Others
 
-- Under the `next-norteui` and `next-norteui-dark` themes only, `AppShell` renders the Norte UI "content card" layout: the shell (menu area, `AppShell.Header` and `AppShell.Body`) uses `neutral-surfaceDisabled`, the menu loses its right border, and the page content lives inside a rounded card (`neutral-background`, 1px `neutral-surfaceHighlight` border, radius `3`) that is the scroll container. The card is only drawn when the AppShell renders a menu, and its border, radius and gutters apply from the `md` breakpoint (below it the content is edge to edge). `AppShell.Chat` is portaled next to that card as a sibling rounded card, even when nested in consumer wrappers. `base`, `dark`, `next` and `next-dark` are unchanged.
+- Under the Norte UI themes, the page content does not scroll while `AppShell.Chat` is expanded, and the chat content is rendered on the client only. ([#227](https://github.com/TiendaNube/nimbus-patterns/issues/227))
+- Added `@nimbus-ds/styles` (`^9`) as a peer dependency. ([#227](https://github.com/TiendaNube/nimbus-patterns/issues/227))
+- `base`, `dark`, `next` and `next-dark` render exactly as before. ([#227](https://github.com/TiendaNube/nimbus-patterns/issues/227))
 
 ## 2026-06-25 `1.10.0`
 

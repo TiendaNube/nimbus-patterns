@@ -2,9 +2,11 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { Box } from "@nimbus-ds/components";
+import { box } from "@nimbus-ds/styles";
 
 import { useAppShellBodyContext } from "../AppShellBody/AppShellBody.context";
 import { AppShellChatProps } from "./AppShellChat.types";
+import { useChatLayoutMode } from "./useChatLayoutMode";
 
 export const APPSHELL_CHAT_DEFAULT_WIDTH = "360px";
 const COLLAPSED_WIDTH = APPSHELL_CHAT_DEFAULT_WIDTH;
@@ -16,16 +18,19 @@ const DEFAULT_COLLAPSED_MAX_WIDTH = {
 } as const;
 
 /**
- * Nearest ancestor that renders a box. Skips `display: contents` wrappers
- * (such as the one AppShell.Body keeps around its content), which have no
- * box and would measure as zero.
+ * Hidden box used to read the viewport side of `md` and the collapsed width
+ * the chat resolves to. It never takes space or input.
  */
-const getBoxedParent = (element: HTMLElement | null | undefined) => {
-  let current = element?.parentElement ?? null;
-  while (current && getComputedStyle(current).display === "contents") {
-    current = current.parentElement;
-  }
-  return current;
+const PROBE_WRAPPER = box.sprinkle({ display: { xs: "none", md: "flex" } });
+const PROBE_WRAPPER_STYLE: React.CSSProperties = {
+  ...PROBE_WRAPPER.style,
+  position: "fixed",
+  top: 0,
+  left: 0,
+  height: 0,
+  overflow: "hidden",
+  visibility: "hidden",
+  pointerEvents: "none",
 };
 
 const AppShellChat: React.FC<AppShellChatProps> = ({
@@ -36,8 +41,8 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
   resizeHandle,
   ...rest
 }: AppShellChatProps) => {
-  /** Norte UI card layout (provided by AppShell.Body). */
-  const { isCardLayout, chatSlot, bodyElement } = useAppShellBodyContext();
+  const { isNorteUi, isCardLayout, chatSlot, bodyElement, reportChat } =
+    useAppShellBodyContext();
   const placeholderRef = useRef<HTMLDivElement>(null);
   /**
    * Norte UI: measure against the AppShell.Body (the chat itself is portaled
@@ -45,8 +50,12 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
    */
   const getMeasureTarget = useCallback(
     () =>
-      (isCardLayout && bodyElement) || getBoxedParent(placeholderRef.current),
-    [isCardLayout, bodyElement]
+      isNorteUi ? bodyElement : placeholderRef.current?.parentElement ?? null,
+    [isNorteUi, bodyElement]
+  );
+  const { belowMd, fullWidth, probeWrapperRef, probeRef } = useChatLayoutMode(
+    isCardLayout,
+    bodyElement
   );
   const [uncontrolledExpanded] = useState(defaultExpanded);
   const isExpanded = controlledExpanded ?? uncontrolledExpanded;
@@ -110,6 +119,17 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
   }, [isExpanded, measureBounds]);
 
   useEffect(() => {
+    if (!isNorteUi) return undefined;
+    reportChat({ expanded: isExpanded, fullWidth });
+    return undefined;
+  }, [isNorteUi, reportChat, isExpanded, fullWidth]);
+
+  useEffect(() => {
+    if (!isNorteUi) return undefined;
+    return () => reportChat(null);
+  }, [isNorteUi, reportChat]);
+
+  useEffect(() => {
     if (!isExpanded || typeof document === "undefined") return undefined;
 
     const previousOverflow = document.body.style.overflow;
@@ -150,56 +170,84 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
   } as const;
 
   /**
-   * Norte UI: the chat is a card with the same radius as the content card.
-   * Spacing comes from the AppShell.Body gap/padding instead of margins.
+   * Norte UI: the chat is a card with the same chrome as the content card,
+   * removed below `md`. Spacing comes from the AppShell.Body gap and padding
+   * instead of margins.
    */
   const norteUiCardProps = {
     backgroundColor: "neutral-background",
     borderStyle: "solid",
-    borderWidth: "1",
+    borderWidth: { xs: "none", md: "1" },
     borderColor: "neutral-surfaceHighlight",
-    borderRadius: "3",
+    borderRadius: { xs: "none", md: "3" },
     overflow: "hidden",
   } as const;
 
+  /** Full-width chat mode: shares the single Body cell with the hidden card. */
+  const fullWidthProps = {
+    position: "sticky",
+    height: "100%",
+    minWidth: "0",
+    top: "0",
+    gridArea: "1 / 1",
+  } as const;
+
+  const gutter = belowMd ? "0px" : NORTE_UI_SHELL_GUTTER;
   const norteUiExpandedProps = {
     ...expandedProps,
     p: "none",
-    right: NORTE_UI_SHELL_GUTTER,
+    right: gutter,
     width: portalFullWidth
-      ? `calc(100% - ${safeParentLeft}px - ${NORTE_UI_SHELL_GUTTER})`
+      ? `calc(100% - ${safeParentLeft}px - ${gutter})`
       : bounds.collapsedWidth,
-    height: `calc(100vh - ${safeParentTop}px - ${NORTE_UI_SHELL_GUTTER})`,
+    height: `calc(100vh - ${safeParentTop}px - ${gutter})`,
   } as const;
 
-  const baseProps = portalMounted ? expandedProps : collapsedProps;
+  const cardCollapsedProps = fullWidth
+    ? fullWidthProps
+    : { ...collapsedProps, py: undefined, mx: undefined };
   const cardLayoutProps = portalMounted
     ? { ...norteUiExpandedProps, ...norteUiCardProps }
-    : { ...collapsedProps, ...norteUiCardProps };
+    : { ...cardCollapsedProps, ...norteUiCardProps };
+  const baseProps = portalMounted ? expandedProps : collapsedProps;
   const activeProps = isCardLayout ? cardLayoutProps : baseProps;
 
+  /** The handle has no panel edge to resize while the chat covers the Body. */
+  const showHandle = !isExpanded && !(isCardLayout && fullWidth);
+
   /**
-   * Norte UI: the handle sits in the gap between the content card and the
-   * chat card. The negative margins cancel its width so the gap stays the
-   * same as without a handle.
+   * Norte UI card layout: the handle sits in the gap between the content
+   * card and the chat card. The negative margins cancel its width so the gap
+   * stays the same as without a handle.
    */
-  const handle =
-    isCardLayout && resizeHandle ? (
-      <div
-        style={{
-          display: "flex",
-          alignSelf: "stretch",
-          justifyContent: "center",
-          flexShrink: 0,
-          width: NORTE_UI_SHELL_GUTTER,
-          margin: `0 calc(-1 * ${NORTE_UI_SHELL_GUTTER})`,
-        }}
-      >
-        {resizeHandle}
-      </div>
-    ) : (
-      resizeHandle
-    );
+  const cardHandle = (
+    <div
+      style={{
+        display: "flex",
+        alignSelf: "stretch",
+        justifyContent: "center",
+        flexShrink: 0,
+        width: NORTE_UI_SHELL_GUTTER,
+        margin: `0 calc(-1 * ${NORTE_UI_SHELL_GUTTER})`,
+      }}
+    >
+      {resizeHandle}
+    </div>
+  );
+  const inlineOrCardHandle =
+    isCardLayout && resizeHandle ? cardHandle : resizeHandle;
+  const handle = showHandle ? inlineOrCardHandle : null;
+
+  const placeholderProps =
+    isCardLayout && fullWidth
+      ? ({ minWidth: "0", gridArea: "1 / 1" } as const)
+      : ({
+          maxWidth: collapsedWidth ?? DEFAULT_COLLAPSED_MAX_WIDTH,
+          minWidth: collapsedWidth ?? COLLAPSED_WIDTH,
+          flex: "1",
+          py: isCardLayout ? undefined : "2",
+          mx: isCardLayout ? undefined : "2",
+        } as const);
 
   const content = (
     <>
@@ -207,11 +255,7 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
       {portalMounted && (
         <Box
           height="100%"
-          maxWidth={collapsedWidth ?? DEFAULT_COLLAPSED_MAX_WIDTH}
-          minWidth={collapsedWidth ?? COLLAPSED_WIDTH}
-          flex="1"
-          py={isCardLayout ? undefined : "2"}
-          mx={isCardLayout ? undefined : "2"}
+          {...placeholderProps}
           pointerEvents="none"
           aria-hidden="true"
         />
@@ -223,11 +267,32 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
   );
 
   /**
-   * Norte UI: wait for the slot (set on AppShell.Body's first commit) instead
-   * of rendering inline first, so the chat content mounts only once.
+   * Norte UI: the chat renders in the slot after the page content. It waits
+   * for the slot (set on AppShell.Body's first commit) instead of rendering
+   * inline first, so its content mounts only once.
    */
-  if (isCardLayout) {
-    return chatSlot ? createPortal(content, chatSlot) : null;
+  if (isNorteUi) {
+    if (!chatSlot) return null;
+    return createPortal(
+      <>
+        {isCardLayout && (
+          <div
+            ref={probeWrapperRef}
+            className={PROBE_WRAPPER.className}
+            style={PROBE_WRAPPER_STYLE}
+            aria-hidden="true"
+          >
+            <Box
+              ref={probeRef}
+              minWidth={collapsedWidth ?? COLLAPSED_WIDTH}
+              flex="0 0 auto"
+            />
+          </div>
+        )}
+        {content}
+      </>,
+      chatSlot
+    );
   }
 
   return content;

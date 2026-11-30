@@ -12,6 +12,7 @@ import { NavTabs } from "../components/NavTabs/src";
 import { DataList } from "../components/DataList/src";
 import { SummaryStats } from "../components/SummaryStats/src";
 import { ThumbnailWithAction } from "../components/ThumbnailWithAction/src";
+import { AppShell } from "../components/AppShell/src";
 
 beforeAll(() => {
   global.ResizeObserver =
@@ -133,6 +134,18 @@ describe("Base Theme Invariance (E1)", () => {
           >
             <div>Action</div>
           </ThumbnailWithAction>
+        ),
+      },
+      {
+        name: "AppShell",
+        element: (
+          <AppShell menu={<nav>Menu</nav>}>
+            <AppShell.Header rightSlot="Actions" />
+            <AppShell.Body>
+              <main>Page</main>
+              <AppShell.Chat>Chat</AppShell.Chat>
+            </AppShell.Body>
+          </AppShell>
         ),
       },
     ];

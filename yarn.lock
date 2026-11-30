@@ -3470,6 +3470,7 @@ __metadata:
     "@nimbus-ds/page": "workspace:^"
   peerDependencies:
     "@nimbus-ds/components": ^5
+    "@nimbus-ds/styles": ^9
     react: ^16.8 || ^17.0 || ^18.0 || ^19.0
     react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0
   languageName: unknown
@@ -3888,10 +3889,10 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@nimbus-ds/styles@npm:9.61.1":
-  version: 9.61.1
-  resolution: "@nimbus-ds/styles@npm:9.61.1"
-  checksum: 2a003aff355a2107a7b6e03250a7140ec76f69fe8d3362fc1c558b6bfb7732e082b5679d9531004f03a2ec7b2c148034999054baa2cc9fc4237aa3746c388aed
+"@nimbus-ds/styles@npm:9.74.1":
+  version: 9.74.1
+  resolution: "@nimbus-ds/styles@npm:9.74.1"
+  checksum: 1de017b3557d8a7e32fe5d803a463cde0ee8317888099ebd576a566bb0cf71c7dd0e260ea0c8e2a13efa3c6c363d081bf127dbbf3d1d3725146ba832cf12a0a1
   languageName: node
   linkType: hard
 
@@ -12459,7 +12460,7 @@ __metadata:
     "@nimbus-ds/components": 5.56.1
     "@nimbus-ds/icons": ^1.15.1
     "@nimbus-ds/scripts": ^1.11.0
-    "@nimbus-ds/styles": 9.61.1
+    "@nimbus-ds/styles": 9.74.1
     "@nimbus-ds/tokens": ^9.5.0
     "@storybook/addon-docs": ^8.6.14
     "@storybook/addon-essentials": ^8.6.14

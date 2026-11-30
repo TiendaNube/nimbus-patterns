@@ -16,16 +16,21 @@ export interface AppShellChatProperties {
   expanded?: boolean;
   /**
    * Width of the chat panel in collapsed (non-expanded) mode.
-   * Accepts any valid CSS length value (e.g. "300px", "25vw") or a responsive
-   * object keyed by breakpoint (e.g. `{ xs: "300px", xxl: "378px" }`).
+   * Accepts any valid CSS length value (e.g. "360px", "25vw") or a responsive
+   * object keyed by breakpoint (e.g. `{ xs: "360px", xxl: "378px" }`).
    * Useful for consumer-controlled resize interactions such as a drag handle.
-   * When omitted, defaults to the responsive `{ xs: "300px", xxl: "378px" }`.
+   * When omitted, defaults to the responsive `{ xs: "360px", xxl: "378px" }`.
+   * Under the Norte UI card layout it is not applied while the chat takes the
+   * AppShell.Body width: below the `md` breakpoint, and from `md` when the
+   * Body cannot hold the chat beside a content card of at least 320px.
    */
   collapsedWidth?: NonNullable<BoxProps["maxWidth"]>;
   /**
    * Optional consumer-owned resize handle rendered right before the chat panel.
    * Under the Norte UI card layout it is placed in the gap between the content
    * card and the chat card; otherwise it is rendered inline before the panel.
+   * It is not rendered while the chat is expanded, nor while the chat takes
+   * the AppShell.Body width under the Norte UI card layout.
    */
   resizeHandle?: ReactNode;
 }

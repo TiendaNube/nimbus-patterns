@@ -36,8 +36,9 @@ const getMenuWrapper = () => screen.getByTestId("menu-content").parentElement;
 const getContentCard = () => screen.getByTestId("page-content").parentElement;
 
 /**
- * Outside the card layout the content sits in a `display: contents` wrapper
- * (kept so the tree never changes between layouts), which is layout-neutral.
+ * Under Norte UI without a menu the content sits in a `display: contents`
+ * wrapper (kept so adding or removing the menu never changes the tree),
+ * which is layout-neutral.
  */
 const expectLayoutNeutralWrapper = (element: Element, body: Element) => {
   const wrapper = element.parentElement as HTMLElement;
@@ -149,7 +150,7 @@ describe("GIVEN <AppShell /> under each theme", () => {
       setTheme("base");
       renderWithHandle();
       const handle = screen.getByTestId("resize-handle");
-      expectLayoutNeutralWrapper(handle, screen.getByTestId("body-element"));
+      expect(handle.parentElement).toBe(screen.getByTestId("body-element"));
       expect(handle.nextElementSibling).toBe(
         screen.getByTestId("chat-element")
       );
@@ -159,7 +160,7 @@ describe("GIVEN <AppShell /> under each theme", () => {
   describe("WHEN the theme is next-norteui and there is no menu", () => {
     beforeEach(() => setTheme("next-norteui"));
 
-    it("SHOULD not draw the content card nor portal the chat", () => {
+    it("AC-006 SHOULD not draw the content card and keep the chat after the content", () => {
       render(
         <AppShell>
           <AppShell.Body data-testid="body-element">
@@ -169,8 +170,13 @@ describe("GIVEN <AppShell /> under each theme", () => {
         </AppShell>
       );
       const body = screen.getByTestId("body-element");
-      expectLayoutNeutralWrapper(screen.getByTestId("page-content"), body);
-      expectLayoutNeutralWrapper(screen.getByTestId("chat-element"), body);
+      const page = screen.getByTestId("page-content");
+      const chat = screen.getByTestId("chat-element");
+      expectLayoutNeutralWrapper(page, body);
+      expectLayoutNeutralWrapper(chat, body);
+      expect(page.parentElement?.nextElementSibling).toBe(chat.parentElement);
+      expect(tokensOf(chat)).toContain("nimbus-spacing-2");
+      expect(tokensOf(chat)).not.toContain("nimbus-shape-border-radius-3");
       expect(tokensOf(body)).toContain("neutral-background");
       expect(tokensOf(body)).not.toContain("nimbus-shape-border-radius-3");
     });
@@ -184,8 +190,8 @@ describe("GIVEN <AppShell /> under each theme", () => {
       it("SHOULD keep the current layout without a content card", () => {
         renderAppShell();
         const body = screen.getByTestId("body-element");
-        expectLayoutNeutralWrapper(screen.getByTestId("page-content"), body);
-        expectLayoutNeutralWrapper(screen.getByTestId("chat-element"), body);
+        expect(screen.getByTestId("page-content").parentElement).toBe(body);
+        expect(screen.getByTestId("chat-element").parentElement).toBe(body);
         expect(tokensOf(body)).toContain("neutral-surface");
         expect(tokensOf(body)).not.toContain("neutral-surfaceDisabled");
         expect(tokensOf(screen.getByTestId("header-element"))).not.toContain(
@@ -237,18 +243,23 @@ describe("GIVEN <AppShell /> under each theme", () => {
       ).toHaveLength(1);
     });
 
-    it("SHOULD keep the page state when the theme switches to and from Norte UI", () => {
-      setTheme("base");
+    it("AC-010 SHOULD render the layout of the active theme when the theme switches", () => {
+      setTheme("next");
       const { rerender } = render(renderShell(true));
-      const initial = screen.getByTestId("page-content").textContent;
+      const body = () => screen.getByTestId("body-element");
+      const page = () => screen.getByTestId("page-content");
+      expect(page().parentElement).toBe(body());
       setTheme("next-norteui");
       rerender(renderShell(true));
-      setTheme("base");
+      expect(page().parentElement).not.toBe(body());
+      expect(tokensOf(page().parentElement)).toContain(
+        "nimbus-shape-border-radius-3"
+      );
+      expect(screen.getByTestId("chat-element")).toBeInTheDocument();
+      setTheme("next");
       rerender(renderShell(true));
-      expect(screen.getByTestId("page-content").textContent).toBe(initial);
-      expect(
-        mountCounter.mock.calls.filter(([kind]) => kind !== "chat")
-      ).toHaveLength(1);
+      expect(page().parentElement).toBe(body());
+      expect(screen.getByTestId("chat-element").parentElement).toBe(body());
     });
 
     it("SHOULD keep the page state when the menu is added or removed", () => {
@@ -324,7 +335,7 @@ describe("GIVEN <AppShell /> under each theme", () => {
       );
     };
 
-    it("SHOULD measure AppShell.Body, not the display: contents wrapper", async () => {
+    it("AC-011 SHOULD measure AppShell.Body when the chat is its direct child", async () => {
       render(
         <AppShell menu={<div>Menu</div>}>
           <AppShell.Body data-testid="body-element">
@@ -352,6 +363,26 @@ describe("GIVEN <AppShell /> under each theme", () => {
         </AppShell>
       );
       await expectOverlayOffsets(300, 80);
+    });
+
+    it("AC-011 SHOULD measure AppShell.Body under Norte UI even when the chat is nested", async () => {
+      setTheme("next-norteui");
+      render(
+        <AppShell menu={<div>Menu</div>}>
+          <AppShell.Body data-testid="body-element">
+            <div>Page</div>
+            <div data-testid="chat-wrapper">
+              <AppShell.Chat data-testid="chat-element" expanded>
+                Chat
+              </AppShell.Chat>
+            </div>
+          </AppShell.Body>
+        </AppShell>
+      );
+      const getStyle = () =>
+        screen.getByTestId("chat-element").getAttribute("style") ?? "";
+      expect(getStyle()).toContain("calc(100vh - 56px - ");
+      await waitFor(() => expect(getStyle()).toContain("calc(100% - 240px - "));
     });
   });
 
