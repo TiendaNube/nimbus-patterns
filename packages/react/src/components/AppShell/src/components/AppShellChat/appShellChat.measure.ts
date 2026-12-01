@@ -1,3 +1,5 @@
+/** Gap between the content card and the chat card (`spacing-2`). */
+export const CHAT_LAYOUT_GAP = 8;
 /** Gap plus right gutter (`spacing-2` each) kept around the cards. */
 export const CHAT_LAYOUT_SPACING = 16;
 /** Narrowest content card that can sit beside the chat. */
@@ -8,6 +10,8 @@ export interface ChatLayoutMeasure {
   belowMd: boolean;
   /** Width of the AppShell.Body element, `0` when there is no layout. */
   bodyWidth: number;
+  /** Width left for the two cards and their gap: the Body without its padding. */
+  contentWidth: number;
   /** Collapsed width the chat resolves to at the current viewport and Body. */
   chatWidth: number;
 }
@@ -28,29 +32,40 @@ export const measureChatLayout = (
 ): ChatLayoutMeasure => {
   const bodyStyle = getComputedStyle(body);
   const bodyWidth = body.getBoundingClientRect().width;
-  const contentWidth =
+  const contentWidth = Math.max(
     body.clientWidth -
-    toPixels(bodyStyle.paddingLeft) -
-    toPixels(bodyStyle.paddingRight);
+      toPixels(bodyStyle.paddingLeft) -
+      toPixels(bodyStyle.paddingRight),
+    0
+  );
   const wrapper = probeWrapper;
-  wrapper.style.width = `${Math.max(contentWidth, 0)}px`;
+  wrapper.style.width = `${contentWidth}px`;
 
   return {
     belowMd: getComputedStyle(probeWrapper).display === "none",
     bodyWidth,
+    contentWidth,
     chatWidth: probe.getBoundingClientRect().width,
   };
 };
 
-/** True when the chat must take the Body width and hide the content card. */
+/**
+ * True when the chat must take the Body width and hide the content card.
+ * Both cards are displayed only when the Body holds the required width and
+ * the space left inside its padding still gives the content card its minimum
+ * width, so padding set by the consumer cannot shrink the card below it.
+ */
 export const isFullWidthChat = ({
   belowMd,
   bodyWidth,
+  contentWidth,
   chatWidth,
 }: ChatLayoutMeasure) => {
   if (bodyWidth === 0) return false;
-  return (
-    belowMd ||
-    bodyWidth < chatWidth + CHAT_LAYOUT_SPACING + CONTENT_CARD_MIN_WIDTH
-  );
+  if (belowMd) return true;
+  const fitsBody =
+    bodyWidth >= chatWidth + CHAT_LAYOUT_SPACING + CONTENT_CARD_MIN_WIDTH;
+  const fitsContent =
+    contentWidth >= chatWidth + CHAT_LAYOUT_GAP + CONTENT_CARD_MIN_WIDTH;
+  return !fitsBody || !fitsContent;
 };

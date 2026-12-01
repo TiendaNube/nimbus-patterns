@@ -23,8 +23,18 @@ const setTheme = (currentTheme: string) =>
   mockedUseTheme.mockReturnValue({ currentTheme, changeTheme: jest.fn() });
 
 /** Layout facts jsdom cannot compute: viewport side of `md` and widths. */
-const setLayout = (belowMd: boolean, bodyWidth: number, chatWidth = 360) =>
-  mockedMeasure.mockReturnValue({ belowMd, bodyWidth, chatWidth });
+const setLayout = (
+  belowMd: boolean,
+  bodyWidth: number,
+  chatWidth = 360,
+  bodyPadding = belowMd ? 0 : 8
+) =>
+  mockedMeasure.mockReturnValue({
+    belowMd,
+    bodyWidth,
+    contentWidth: Math.max(bodyWidth - bodyPadding, 0),
+    chatWidth,
+  });
 
 const resizeCallbacks = new Set<() => void>();
 const triggerResize = () =>
@@ -127,11 +137,12 @@ describe("GIVEN <AppShell /> under a Norte UI theme", () => {
       const card = getCard();
       expect(card.parentElement).toBe(getBody());
       expect(card.style.visibility).toBe("hidden");
+      expect(card.style.clipPath).toBe("inset(50%)");
       expect(card.getAttribute("aria-hidden")).toBe("true");
       expect(card.hasAttribute("inert")).toBe(true);
       expect(screen.getByTestId("page-input")).toBeInTheDocument();
       expect(screen.queryByTestId("handle")).toBeNull();
-      expect(getChat().className).not.toContain("maxWidth");
+      expect(getChat().style.cssText).not.toContain("360px");
     });
 
     it("AC-005 shows the card again with its state and scroll position when the chat is removed", () => {
@@ -147,6 +158,7 @@ describe("GIVEN <AppShell /> under a Norte UI theme", () => {
       rerender(<Fixture withChat={false} />);
       const card = getCard();
       expect(card.style.visibility).toBe("");
+      expect(card.style.clipPath).toBe("");
       expect(card.hasAttribute("aria-hidden")).toBe(false);
       expect(card.hasAttribute("inert")).toBe(false);
       expect(card.scrollTop).toBe(120);
@@ -415,6 +427,59 @@ describe("GIVEN <AppShell /> under a Norte UI theme", () => {
       expect(screen.getByTestId("chat-input")).toBe(chatInput);
       expect(pageInput).toHaveValue("page");
       expect(chatInput).toHaveValue("chat");
+    });
+
+    it.each([
+      [700, 40, true],
+      [728, 40, false],
+      [696, 0, false],
+    ])(
+      "AC-023 Body %ipx with %ipx of Body padding: full width %s",
+      (bodyWidth, bodyPadding, fullWidth) => {
+        setLayout(false, bodyWidth, 360, bodyPadding);
+        render(<Fixture withHandle />);
+        expect(getCard().style.visibility).toBe(fullWidth ? "hidden" : "");
+      }
+    );
+
+    it("AC-005 keeps the full-width chat inside the Body when the consumer sets a width", () => {
+      const renderChat = () =>
+        render(
+          <AppShell menu={menu}>
+            <AppShell.Body>
+              <input data-testid="page-input" />
+              <AppShell.Chat data-testid="chat-element" minWidth="480px">
+                Chat
+              </AppShell.Chat>
+            </AppShell.Body>
+          </AppShell>
+        );
+      setLayout(true, 375);
+      const { unmount } = renderChat();
+      expect(getChat().style.cssText).not.toContain("480px");
+      unmount();
+      setLayout(false, 1040);
+      renderChat();
+      expect(getChat().style.cssText).toContain("480px");
+    });
+
+    it("AC-023 leaves the card at its saved position when it is shown again under the expanded chat", () => {
+      setLayout(false, 1040);
+      const { rerender } = render(<Fixture />);
+      getCard().scrollTop = 120;
+      setLayout(false, 432);
+      triggerResize();
+      getCard().scrollTop = 0;
+      rerender(<Fixture expanded />);
+      setLayout(false, 1040);
+      triggerResize();
+      const card = getCard();
+      expect(card.style.visibility).toBe("");
+      expect(card.scrollTop).toBe(120);
+      fireEvent.scroll(card);
+      expect(card.scrollTop).toBe(120);
+      rerender(<Fixture />);
+      expect(getCard().scrollTop).toBe(120);
     });
 
     it("AC-023 does not apply outside the card layout", () => {

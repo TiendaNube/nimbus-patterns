@@ -45,6 +45,18 @@ const ExistingBody = forwardRef(
 );
 ExistingBody.displayName = "AppShellBody";
 
+/**
+ * Content card while the full-width chat is displayed. It keeps its box, so
+ * its scroll position survives. `visibility` alone can be undone by a
+ * descendant, so the clip removes the whole subtree from painting and from
+ * pointer hit testing.
+ */
+const HIDDEN_CARD_STYLE: React.CSSProperties = {
+  gridArea: "1 / 1",
+  visibility: "hidden",
+  clipPath: "inset(50%)",
+};
+
 /** Layout-neutral wrapper used when the content card is not drawn. */
 const CONTENTS_STYLE: React.CSSProperties = { display: "contents" };
 const SINGLE_CELL = "minmax(0, 1fr)";
@@ -97,6 +109,8 @@ const NorteBody = forwardRef(
      * width change moved it meanwhile.
      */
     const hiddenScrollTop = useRef<number | null>(null);
+    /** Position the expanded-chat scroll lock holds the page at. */
+    const lockedPosition = useRef<{ top: number; left: number } | null>(null);
     useIsomorphicLayoutEffect(() => {
       const card = cardRef.current;
       if (!card) return;
@@ -109,6 +123,9 @@ const NorteBody = forwardRef(
         card.removeAttribute("inert");
         if (hiddenScrollTop.current !== null) {
           card.scrollTop = hiddenScrollTop.current;
+          if (lockedPosition.current) {
+            lockedPosition.current.top = hiddenScrollTop.current;
+          }
           hiddenScrollTop.current = null;
         }
       }
@@ -118,20 +135,25 @@ const NorteBody = forwardRef(
      * While the chat is expanded the page scroll container does not scroll:
      * `overflow: hidden` stops user input and the listener undoes scrolling
      * caused by focus or scripts. Scrollers rendered by the consumer inside
-     * the page are not touched.
+     * the page are not touched. A hidden content card is locked at the
+     * position saved for it, so the lock and the reveal agree on one offset.
      */
     const scroller = isCardLayout ? cardRef.current : bodyElement;
     useEffect(() => {
       if (!isScrollLocked || !scroller) return undefined;
-      const lockedScrollTop = scroller.scrollTop;
-      const lockedScrollLeft = scroller.scrollLeft;
+      const savedTop =
+        scroller === cardRef.current ? hiddenScrollTop.current : null;
+      lockedPosition.current = {
+        top: savedTop ?? scroller.scrollTop,
+        left: scroller.scrollLeft,
+      };
       const previousOverflow = scroller.style.overflow;
       const keepPosition = () => {
-        if (scroller.scrollTop !== lockedScrollTop) {
-          scroller.scrollTop = lockedScrollTop;
-        }
-        if (scroller.scrollLeft !== lockedScrollLeft) {
-          scroller.scrollLeft = lockedScrollLeft;
+        const locked = lockedPosition.current;
+        if (!locked) return;
+        if (scroller.scrollTop !== locked.top) scroller.scrollTop = locked.top;
+        if (scroller.scrollLeft !== locked.left) {
+          scroller.scrollLeft = locked.left;
         }
       };
       scroller.style.overflow = "hidden";
@@ -140,6 +162,7 @@ const NorteBody = forwardRef(
         scroller.removeEventListener("scroll", keepPosition);
         scroller.style.overflow = previousOverflow;
         keepPosition();
+        lockedPosition.current = null;
       };
     }, [isScrollLocked, scroller]);
 
@@ -172,7 +195,7 @@ const NorteBody = forwardRef(
     const cardStyle = useMemo<React.CSSProperties>(() => {
       if (!cardStyles) return CONTENTS_STYLE;
       return isCardHidden
-        ? { ...cardStyles.style, gridArea: "1 / 1", visibility: "hidden" }
+        ? { ...cardStyles.style, ...HIDDEN_CARD_STYLE }
         : cardStyles.style;
     }, [cardStyles, isCardHidden]);
 

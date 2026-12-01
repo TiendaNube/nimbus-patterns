@@ -56,6 +56,15 @@ const FULL_WIDTH_PROPS = {
   gridArea: "1 / 1",
 } as const;
 
+/**
+ * Applied after the consumer props in the collapsed full-width chat mode, so
+ * a consumer width cannot push the card past the Body edge.
+ */
+const FULL_WIDTH_FIT_PROPS = {
+  minWidth: "0",
+  maxWidth: "100%",
+} as const;
+
 const FULL_WIDTH_PLACEHOLDER_PROPS = {
   minWidth: "0",
   gridArea: "1 / 1",
@@ -240,6 +249,8 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
       resizeHandle
     );
   const handle = showHandle ? inlineOrCardHandle : null;
+  const fitProps =
+    isFullWidthCard && !portalMounted ? FULL_WIDTH_FIT_PROPS : undefined;
 
   const placeholderProps = isFullWidthCard
     ? FULL_WIDTH_PLACEHOLDER_PROPS
@@ -262,7 +273,7 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
           aria-hidden="true"
         />
       )}
-      <Box {...activeProps} {...rest} ref={placeholderRef}>
+      <Box {...activeProps} {...rest} {...fitProps} ref={placeholderRef}>
         {children}
       </Box>
     </>
