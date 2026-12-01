@@ -73,13 +73,15 @@ const FULL_WIDTH_PLACEHOLDER_PROPS = {
 /**
  * Norte UI card layout: the handle sits in the gap between the content card
  * and the chat card. The negative margins cancel its width so the gap stays
- * the same as without a handle.
+ * the same as without a handle. A handle wider than the gap is clipped to
+ * it, so it cannot paint or take pointer input over either card.
  */
 const CARD_HANDLE_STYLE: React.CSSProperties = {
   display: "flex",
   alignSelf: "stretch",
   justifyContent: "center",
   flexShrink: 0,
+  overflow: "hidden",
   width: NORTE_UI_SHELL_GUTTER,
   margin: `0 calc(-1 * ${NORTE_UI_SHELL_GUTTER})`,
 };

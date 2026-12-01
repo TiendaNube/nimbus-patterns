@@ -268,6 +268,14 @@ describe("GIVEN <AppShell /> under a Norte UI theme", () => {
       expect(handleElement.getAttribute("tabindex")).toBeNull();
     });
 
+    it("AC-013 clips a handle wider than the gap so it does not overlap the cards", () => {
+      setLayout(false, 1040);
+      render(<Fixture withHandle />);
+      const wrapper = screen.getByTestId("handle").parentElement;
+      expect(wrapper?.style.overflow).toBe("hidden");
+      expect(wrapper?.style.flexShrink).toBe("0");
+    });
+
     it("AC-013 does not render the handle in the full-width chat mode from md", () => {
       setLayout(false, 432);
       render(<Fixture withHandle />);
