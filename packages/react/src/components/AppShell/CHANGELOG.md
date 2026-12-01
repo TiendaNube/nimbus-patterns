@@ -14,7 +14,7 @@ The AppShell component is the main outer frame of an application. It provides th
 #### 💡 Others
 
 - Under the Norte UI themes, the page content does not scroll while `AppShell.Chat` is expanded, and the chat content is rendered on the client only. ([#227](https://github.com/TiendaNube/nimbus-patterns/issues/227))
-- Added `@nimbus-ds/styles` (`^9`) as a peer dependency. ([#227](https://github.com/TiendaNube/nimbus-patterns/issues/227))
+- Added `@nimbus-ds/styles` (`^9.7.0`, the first version that exports `useTheme`) as a peer dependency. ([#227](https://github.com/TiendaNube/nimbus-patterns/issues/227))
 - `base`, `dark`, `next` and `next-dark` render exactly as before. ([#227](https://github.com/TiendaNube/nimbus-patterns/issues/227))
 
 ## 2026-06-25 `1.10.0`

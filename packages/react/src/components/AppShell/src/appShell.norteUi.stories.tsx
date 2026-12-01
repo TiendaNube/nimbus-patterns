@@ -12,6 +12,7 @@ interface NorteUiStoryArgs {
   chatOpen: boolean;
   chatExpanded: boolean;
   collapsedWidth: string;
+  chatMinWidth: string;
   withHandle: boolean;
   nestedChat: boolean;
 }
@@ -25,6 +26,7 @@ const meta: Meta<NorteUiStoryArgs> = {
     chatOpen: true,
     chatExpanded: false,
     collapsedWidth: "",
+    chatMinWidth: "",
     withHandle: false,
     nestedChat: false,
   },
@@ -114,6 +116,7 @@ export const CardLayout: Story = {
     chatOpen,
     chatExpanded,
     collapsedWidth,
+    chatMinWidth,
     withHandle,
     nestedChat,
   }) => {
@@ -122,6 +125,7 @@ export const CardLayout: Story = {
         data-testid="chat"
         expanded={chatExpanded}
         collapsedWidth={collapsedWidth || undefined}
+        {...(chatMinWidth ? { minWidth: chatMinWidth } : {})}
         resizeHandle={withHandle ? handle : undefined}
       >
         <ChatContent />

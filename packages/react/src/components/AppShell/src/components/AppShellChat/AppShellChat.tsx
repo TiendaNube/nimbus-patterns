@@ -104,12 +104,19 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
       isNorteUi ? bodyElement : placeholderRef.current?.parentElement ?? null,
     [isNorteUi, bodyElement]
   );
-  const { belowMd, fullWidth, probeWrapperRef, probeRef } = useChatLayoutMode(
-    isCardLayout,
-    bodyElement
-  );
   const [uncontrolledExpanded] = useState(defaultExpanded);
   const isExpanded = controlledExpanded ?? uncontrolledExpanded;
+  /** `reportChat` does nothing outside a Norte UI AppShell.Body. */
+  const reportFullWidth = useCallback(
+    (nextFullWidth: boolean) =>
+      reportChat({ expanded: isExpanded, fullWidth: nextFullWidth }),
+    [reportChat, isExpanded]
+  );
+  const { belowMd, fullWidth, probeWrapperRef, probeRef } = useChatLayoutMode(
+    isCardLayout,
+    bodyElement,
+    reportFullWidth
+  );
 
   const [portalMounted, setPortalMounted] = useState(false);
   const [portalFullWidth, setPortalFullWidth] = useState(false);
@@ -169,7 +176,6 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
     }
   }, [isExpanded, measureBounds]);
 
-  /** `reportChat` does nothing outside a Norte UI AppShell.Body. */
   useEffect(() => {
     reportChat({ expanded: isExpanded, fullWidth });
   }, [reportChat, isExpanded, fullWidth]);
@@ -218,6 +224,12 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
 
   /** The chat takes the Body width and the content card is not displayed. */
   const isFullWidthCard = isCardLayout && fullWidth;
+  /**
+   * Narrowest width the collapsed panel can take. Consumer Box props are
+   * applied after the calculated sizes, so a consumer `minWidth` is the one
+   * the layout has to fit.
+   */
+  const effectiveMinWidth = rest.minWidth ?? collapsedProps.minWidth;
 
   const gutter = belowMd ? "0px" : NORTE_UI_SHELL_GUTTER;
   const norteUiExpandedProps = {
@@ -295,11 +307,7 @@ const AppShellChat: React.FC<AppShellChatProps> = ({
             style={PROBE_WRAPPER_STYLE}
             aria-hidden="true"
           >
-            <Box
-              ref={probeRef}
-              minWidth={collapsedWidth ?? COLLAPSED_WIDTH}
-              flex="0 0 auto"
-            />
+            <Box ref={probeRef} minWidth={effectiveMinWidth} flex="0 0 auto" />
           </div>
         )}
         {content}

@@ -482,6 +482,60 @@ describe("GIVEN <AppShell /> under a Norte UI theme", () => {
       expect(getCard().scrollTop).toBe(120);
     });
 
+    it("AC-023 restores the offset the card had before the full-width mode changed its width", () => {
+      setLayout(false, 1040);
+      render(<Fixture />);
+      const card = getCard();
+      // The hidden card is as wide as the Body: its content is shorter and
+      // the browser clamps the offset, which jsdom does not do by itself.
+      let offset = 0;
+      Object.defineProperty(card, "scrollTop", {
+        configurable: true,
+        get: () =>
+          card.style.visibility === "hidden" ? Math.min(offset, 1850) : offset,
+        set: (value: number) => {
+          offset = value;
+        },
+      });
+      card.scrollTop = 2930;
+      setLayout(false, 432);
+      triggerResize();
+      expect(card.style.visibility).toBe("hidden");
+      offset = 1850;
+      setLayout(false, 1040);
+      triggerResize();
+      expect(card.style.visibility).toBe("");
+      expect(card.scrollTop).toBe(2930);
+    });
+
+    it("AC-023 measures the chat with the minimum width set by the consumer", () => {
+      setLayout(false, 1040);
+      const { rerender } = render(
+        <AppShell menu={menu}>
+          <AppShell.Body>
+            <AppShell.Chat data-testid="chat-element" minWidth="800px">
+              Chat
+            </AppShell.Chat>
+          </AppShell.Body>
+        </AppShell>
+      );
+      const getProbe = () =>
+        document.querySelector<HTMLElement>(
+          '[aria-hidden="true"][style*="position: fixed"] > *'
+        );
+      expect(getProbe()?.style.cssText).toContain("800px");
+      rerender(
+        <AppShell menu={menu}>
+          <AppShell.Body>
+            <AppShell.Chat data-testid="chat-element" collapsedWidth="420px">
+              Chat
+            </AppShell.Chat>
+          </AppShell.Body>
+        </AppShell>
+      );
+      expect(getProbe()?.style.cssText).toContain("420px");
+    });
+
     it("AC-023 does not apply outside the card layout", () => {
       setLayout(false, 432);
       render(<Fixture withMenu={false} withHandle />);

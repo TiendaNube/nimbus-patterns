@@ -109,13 +109,25 @@ const NorteBody = forwardRef(
      * width change moved it meanwhile.
      */
     const hiddenScrollTop = useRef<number | null>(null);
+    /**
+     * Offset of the card read while it still has its two-card geometry.
+     * Hiding the card widens it to the Body, wrapping content gets shorter and
+     * the browser clamps `scrollTop`, so the offset is read during the render
+     * that hides the card, before that commit changes the DOM. A render that
+     * is discarded is overwritten by the one that commits.
+     */
+    const preHideScrollTop = useRef<number | null>(null);
+    if (isCardHidden && hiddenScrollTop.current === null && cardRef.current) {
+      preHideScrollTop.current = cardRef.current.scrollTop;
+    }
     /** Position the expanded-chat scroll lock holds the page at. */
     const lockedPosition = useRef<{ top: number; left: number } | null>(null);
     useIsomorphicLayoutEffect(() => {
       const card = cardRef.current;
       if (!card) return;
       if (isCardHidden) {
-        hiddenScrollTop.current ??= card.scrollTop;
+        hiddenScrollTop.current ??= preHideScrollTop.current ?? card.scrollTop;
+        preHideScrollTop.current = null;
         card.setAttribute("aria-hidden", "true");
         card.setAttribute("inert", "");
       } else {
