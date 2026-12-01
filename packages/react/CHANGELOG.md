@@ -2,7 +2,7 @@
 
 Nimbus is an open-source Design System created by Tiendanube / Nuvesmhop's team to empower and enhance more stories every day, with simplicity, accessibility, consistency and performance.
 
-## 2026-11-25 `1.42.0`
+## Unreleased
 
 #### 🎉 New features
 
@@ -10,7 +10,7 @@ Nimbus is an open-source Design System created by Tiendanube / Nuvesmhop's team 
 
 #### 📚 3rd party library updates
 
-- Declared `@nimbus-ds/styles` `^9` as a peer dependency. The build leaves it external and the bundle imports it, now also from `Menu` and `MenuButton`. ([#228](https://github.com/TiendaNube/nimbus-patterns/pull/228) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+- Declared `@nimbus-ds/styles` `^9.7.0` as a peer dependency, the first version that exports `useTheme`. The build leaves it external and the bundle imports it, now also from `Menu` and `MenuButton`. ([#228](https://github.com/TiendaNube/nimbus-patterns/pull/228) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 
 ## 2026-11-10
 
