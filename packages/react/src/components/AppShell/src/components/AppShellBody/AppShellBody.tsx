@@ -57,6 +57,9 @@ const HIDDEN_CARD_STYLE: React.CSSProperties = {
   clipPath: "inset(50%)",
 };
 
+/** Widths remembered for the content card offset; one viewport drag fits. */
+const MAX_REMEMBERED_WIDTHS = 64;
+
 /** Layout-neutral wrapper used when the content card is not drawn. */
 const CONTENTS_STYLE: React.CSSProperties = { display: "contents" };
 const SINGLE_CELL = "minmax(0, 1fr)";
@@ -113,35 +116,106 @@ const NorteBody = forwardRef(
      * Offset of the card read while it still has its two-card geometry.
      * Hiding the card widens it to the Body, wrapping content gets shorter and
      * the browser clamps `scrollTop`, so the offset is read during the render
-     * that hides the card, before that commit changes the DOM. A render that
-     * is discarded is overwritten by the one that commits.
+     * that hides the card, before that commit changes the DOM, together with
+     * the width it belongs to. A render that is discarded is overwritten by
+     * the one that commits.
      */
-    const preHideScrollTop = useRef<number | null>(null);
+    const preHide = useRef<{ top: number; width: number } | null>(null);
     if (isCardHidden && hiddenScrollTop.current === null && cardRef.current) {
-      preHideScrollTop.current = cardRef.current.scrollTop;
+      preHide.current = {
+        top: cardRef.current.scrollTop,
+        width: cardRef.current.clientWidth,
+      };
     }
+    /**
+     * Offset the displayed card had at each of its widths. When the Body is
+     * resized the browser narrows the card and rewraps its content before the
+     * full-width mode is evaluated, and scroll anchoring moves `scrollTop` to
+     * follow the content, so the offset read when the card is hidden already
+     * belongs to a narrower card. A width change adds a record and keeps the
+     * others; a scroll at an unchanged width is the user moving the page and
+     * drops them. The card shown again takes the record of its width.
+     */
+    const offsetsByWidth = useRef(new Map<number, number>());
+    const rememberOffset = useCallback(
+      (width: number, top: number, keepOthers: boolean) => {
+        const offsets = offsetsByWidth.current;
+        if (!keepOthers) offsets.clear();
+        offsets.delete(width);
+        offsets.set(width, top);
+        if (offsets.size > MAX_REMEMBERED_WIDTHS) {
+          offsets.delete(offsets.keys().next().value as number);
+        }
+      },
+      []
+    );
+    useEffect(() => {
+      const card = cardRef.current;
+      if (!isCardLayout || !card) return undefined;
+      const offsets = offsetsByWidth.current;
+      let lastWidth = card.clientWidth;
+      rememberOffset(lastWidth, card.scrollTop, false);
+      const onResize = () => {
+        if (hiddenScrollTop.current !== null) return;
+        const width = card.clientWidth;
+        if (width === lastWidth) return;
+        lastWidth = width;
+        rememberOffset(width, card.scrollTop, true);
+      };
+      const onCardScroll = () => {
+        if (hiddenScrollTop.current !== null) return;
+        const width = card.clientWidth;
+        lastWidth = width;
+        if (offsets.get(width) === card.scrollTop) return;
+        rememberOffset(width, card.scrollTop, false);
+      };
+      card.addEventListener("scroll", onCardScroll);
+      const observer =
+        typeof ResizeObserver === "undefined"
+          ? null
+          : new ResizeObserver(onResize);
+      observer?.observe(card);
+      return () => {
+        card.removeEventListener("scroll", onCardScroll);
+        observer?.disconnect();
+        offsets.clear();
+      };
+    }, [isCardLayout, rememberOffset]);
     /** Position the expanded-chat scroll lock holds the page at. */
     const lockedPosition = useRef<{ top: number; left: number } | null>(null);
     useIsomorphicLayoutEffect(() => {
       const card = cardRef.current;
       if (!card) return;
       if (isCardHidden) {
-        hiddenScrollTop.current ??= preHideScrollTop.current ?? card.scrollTop;
-        preHideScrollTop.current = null;
+        if (hiddenScrollTop.current === null) {
+          const { top, width } = preHide.current ?? {
+            top: card.scrollTop,
+            width: card.clientWidth,
+          };
+          hiddenScrollTop.current = top;
+          // A width without a record was narrowed by the resize that hides
+          // the card; a known width with another offset was scrolled.
+          const offsets = offsetsByWidth.current;
+          if (offsets.get(width) !== top) {
+            rememberOffset(width, top, !offsets.has(width));
+          }
+        }
+        preHide.current = null;
         card.setAttribute("aria-hidden", "true");
         card.setAttribute("inert", "");
       } else {
         card.removeAttribute("aria-hidden");
         card.removeAttribute("inert");
         if (hiddenScrollTop.current !== null) {
-          card.scrollTop = hiddenScrollTop.current;
-          if (lockedPosition.current) {
-            lockedPosition.current.top = hiddenScrollTop.current;
-          }
+          const top =
+            offsetsByWidth.current.get(card.clientWidth) ??
+            hiddenScrollTop.current;
+          card.scrollTop = top;
+          if (lockedPosition.current) lockedPosition.current.top = top;
           hiddenScrollTop.current = null;
         }
       }
-    }, [isCardHidden]);
+    }, [isCardHidden, rememberOffset]);
 
     /**
      * While the chat is expanded the page scroll container does not scroll:

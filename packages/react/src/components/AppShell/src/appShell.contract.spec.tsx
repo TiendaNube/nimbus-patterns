@@ -516,6 +516,71 @@ describe("GIVEN <AppShell /> under a Norte UI theme", () => {
       expect(card.scrollTop).toBe(2930);
     });
 
+    const mockCardWidth = (card: HTMLElement) => {
+      const size = { width: 0 };
+      Object.defineProperty(card, "clientWidth", {
+        configurable: true,
+        get: () => size.width,
+      });
+      return size;
+    };
+
+    it("AC-023 restores the offset the card had before a Body resize rewrapped it", () => {
+      setLayout(false, 1040);
+      render(<Fixture />);
+      const card = getCard();
+      const size = mockCardWidth(card);
+      size.width = 664;
+      card.scrollTop = 1500;
+      fireEvent.scroll(card);
+      // The browser narrows the card and scroll anchoring moves the offset
+      // before the full-width mode is evaluated.
+      size.width = 320;
+      card.scrollTop = 2930;
+      setLayout(false, 432);
+      triggerResize();
+      expect(card.style.visibility).toBe("hidden");
+      size.width = 1032;
+      fireEvent.scroll(card);
+      size.width = 664;
+      setLayout(false, 1040);
+      triggerResize();
+      expect(card.style.visibility).toBe("");
+      expect(card.scrollTop).toBe(1500);
+    });
+
+    it("AC-023 drops the offsets of other widths once the page is scrolled", () => {
+      setLayout(false, 1040);
+      render(<Fixture />);
+      const card = getCard();
+      const size = mockCardWidth(card);
+      size.width = 664;
+      card.scrollTop = 1500;
+      fireEvent.scroll(card);
+      size.width = 500;
+      card.scrollTop = 1800;
+      triggerResize();
+      card.scrollTop = 5000;
+      fireEvent.scroll(card);
+      size.width = 320;
+      card.scrollTop = 6000;
+      setLayout(false, 432);
+      triggerResize();
+      expect(card.style.visibility).toBe("hidden");
+      size.width = 664;
+      setLayout(false, 1040);
+      triggerResize();
+      expect(card.scrollTop).toBe(6000);
+      // Back at the width it was scrolled at, the card takes that offset.
+      size.width = 320;
+      setLayout(false, 432);
+      triggerResize();
+      size.width = 500;
+      setLayout(false, 1040);
+      triggerResize();
+      expect(card.scrollTop).toBe(5000);
+    });
+
     it("AC-023 measures the chat with the minimum width set by the consumer", () => {
       setLayout(false, 1040);
       const { rerender } = render(
