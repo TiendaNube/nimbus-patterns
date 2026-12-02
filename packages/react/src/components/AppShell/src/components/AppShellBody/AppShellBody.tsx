@@ -132,53 +132,48 @@ const NorteBody = forwardRef(
      * resized the browser narrows the card and rewraps its content before the
      * full-width mode is evaluated, and scroll anchoring moves `scrollTop` to
      * follow the content, so the offset read when the card is hidden already
-     * belongs to a narrower card. A width change adds a record and keeps the
-     * others; a scroll at an unchanged width is the user moving the page and
-     * drops them. The card shown again takes the record of its width.
+     * belongs to a narrower card. The card shown again takes the record of
+     * its width.
+     *
+     * An offset read at a width other than the last one seen comes from that
+     * reflow, whichever of `scroll`, the ResizeObserver or the hide reports it
+     * first: it adds a record and keeps the others. A different offset at the
+     * same width is the page being scrolled and drops them.
      */
     const offsetsByWidth = useRef(new Map<number, number>());
-    const rememberOffset = useCallback(
-      (width: number, top: number, keepOthers: boolean) => {
-        const offsets = offsetsByWidth.current;
-        if (!keepOthers) offsets.clear();
-        offsets.delete(width);
-        offsets.set(width, top);
-        if (offsets.size > MAX_REMEMBERED_WIDTHS) {
-          offsets.delete(offsets.keys().next().value as number);
-        }
-      },
-      []
-    );
+    const lastCardWidth = useRef<number | null>(null);
+    const rememberOffset = useCallback((width: number, top: number) => {
+      const offsets = offsetsByWidth.current;
+      const reflowed = width !== lastCardWidth.current;
+      lastCardWidth.current = width;
+      if (offsets.get(width) === top) return;
+      if (!reflowed) offsets.clear();
+      offsets.delete(width);
+      offsets.set(width, top);
+      if (offsets.size > MAX_REMEMBERED_WIDTHS) {
+        offsets.delete(offsets.keys().next().value as number);
+      }
+    }, []);
     useEffect(() => {
       const card = cardRef.current;
       if (!isCardLayout || !card) return undefined;
       const offsets = offsetsByWidth.current;
-      let lastWidth = card.clientWidth;
-      rememberOffset(lastWidth, card.scrollTop, false);
-      const onResize = () => {
+      const record = () => {
         if (hiddenScrollTop.current !== null) return;
-        const width = card.clientWidth;
-        if (width === lastWidth) return;
-        lastWidth = width;
-        rememberOffset(width, card.scrollTop, true);
+        rememberOffset(card.clientWidth, card.scrollTop);
       };
-      const onCardScroll = () => {
-        if (hiddenScrollTop.current !== null) return;
-        const width = card.clientWidth;
-        lastWidth = width;
-        if (offsets.get(width) === card.scrollTop) return;
-        rememberOffset(width, card.scrollTop, false);
-      };
-      card.addEventListener("scroll", onCardScroll);
+      record();
+      card.addEventListener("scroll", record);
       const observer =
         typeof ResizeObserver === "undefined"
           ? null
-          : new ResizeObserver(onResize);
+          : new ResizeObserver(record);
       observer?.observe(card);
       return () => {
-        card.removeEventListener("scroll", onCardScroll);
+        card.removeEventListener("scroll", record);
         observer?.disconnect();
         offsets.clear();
+        lastCardWidth.current = null;
       };
     }, [isCardLayout, rememberOffset]);
     /** Position the expanded-chat scroll lock holds the page at. */
@@ -193,12 +188,7 @@ const NorteBody = forwardRef(
             width: card.clientWidth,
           };
           hiddenScrollTop.current = top;
-          // A width without a record was narrowed by the resize that hides
-          // the card; a known width with another offset was scrolled.
-          const offsets = offsetsByWidth.current;
-          if (offsets.get(width) !== top) {
-            rememberOffset(width, top, !offsets.has(width));
-          }
+          rememberOffset(width, top);
         }
         preHide.current = null;
         card.setAttribute("aria-hidden", "true");
@@ -213,6 +203,9 @@ const NorteBody = forwardRef(
           card.scrollTop = top;
           if (lockedPosition.current) lockedPosition.current.top = top;
           hiddenScrollTop.current = null;
+          // The `scroll` event of this restoration then finds its own record
+          // and is not taken for the page being scrolled.
+          rememberOffset(card.clientWidth, card.scrollTop);
         }
       }
     }, [isCardHidden, rememberOffset]);

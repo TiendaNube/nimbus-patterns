@@ -549,6 +549,94 @@ describe("GIVEN <AppShell /> under a Norte UI theme", () => {
       expect(card.scrollTop).toBe(1500);
     });
 
+    it("AC-023 restores the offset when the reflow scroll event arrives before the resize observer", () => {
+      setLayout(false, 1040);
+      render(<Fixture />);
+      const card = getCard();
+      const size = mockCardWidth(card);
+      size.width = 664;
+      card.scrollTop = 1500;
+      fireEvent.scroll(card);
+      size.width = 320;
+      card.scrollTop = 2930;
+      fireEvent.scroll(card);
+      setLayout(false, 432);
+      triggerResize();
+      expect(card.style.visibility).toBe("hidden");
+      size.width = 664;
+      setLayout(false, 1040);
+      triggerResize();
+      expect(card.scrollTop).toBe(1500);
+    });
+
+    it("AC-023 keeps the offsets of other widths through the scroll event of the restoration", () => {
+      setLayout(false, 1040);
+      render(<Fixture />);
+      const card = getCard();
+      const size = mockCardWidth(card);
+      size.width = 664;
+      card.scrollTop = 1500;
+      fireEvent.scroll(card);
+      size.width = 320;
+      card.scrollTop = 2930;
+      setLayout(false, 432);
+      triggerResize();
+      // Shown at a width it never had: the card takes the saved offset.
+      size.width = 700;
+      setLayout(false, 1076);
+      triggerResize();
+      expect(card.style.visibility).toBe("");
+      expect(card.scrollTop).toBe(2930);
+      fireEvent.scroll(card);
+      triggerResize();
+      size.width = 320;
+      card.scrollTop = 2940;
+      setLayout(false, 432);
+      triggerResize();
+      expect(card.style.visibility).toBe("hidden");
+      size.width = 664;
+      setLayout(false, 1040);
+      triggerResize();
+      expect(card.scrollTop).toBe(1500);
+      fireEvent.scroll(card);
+      size.width = 320;
+      card.scrollTop = 2930;
+      setLayout(false, 432);
+      triggerResize();
+      size.width = 700;
+      setLayout(false, 1076);
+      triggerResize();
+      expect(card.scrollTop).toBe(2930);
+    });
+
+    it("AC-023 restores the offset on two consecutive hide and show cycles", () => {
+      setLayout(false, 1040);
+      const { rerender } = render(<Fixture />);
+      const card = getCard();
+      const size = mockCardWidth(card);
+      size.width = 664;
+      card.scrollTop = 1500;
+      fireEvent.scroll(card);
+      // The card is hidden by a render, before its observer reports the
+      // narrower width.
+      [
+        [2930, "361px"],
+        [2931, "362px"],
+      ].forEach(([narrowOffset, collapsedWidth]) => {
+        size.width = 320;
+        card.scrollTop = narrowOffset as number;
+        setLayout(false, 432);
+        rerender(<Fixture collapsedWidth={collapsedWidth as string} />);
+        expect(card.style.visibility).toBe("hidden");
+        size.width = 664;
+        setLayout(false, 1040);
+        triggerResize();
+        expect(card.style.visibility).toBe("");
+        expect(card.scrollTop).toBe(1500);
+        fireEvent.scroll(card);
+      });
+    });
+
     it("AC-023 drops the offsets of other widths once the page is scrolled", () => {
       setLayout(false, 1040);
       render(<Fixture />);
