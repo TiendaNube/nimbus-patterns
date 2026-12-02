@@ -185,6 +185,7 @@ export const runBaseInvarianceCheck = (
       [
         "jest",
         "packages/react/src/__tests__/base-invariance.spec.tsx",
+        "packages/react/src/components/AppShell/src/appShell.invariance.spec.tsx",
         "--no-cache",
         "--runInBand",
       ],
