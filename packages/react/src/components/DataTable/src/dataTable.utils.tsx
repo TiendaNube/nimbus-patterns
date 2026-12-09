@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { faker } from "@faker-js/faker";
 import {
   CheckCircleIcon,
   ChevronDownIcon,
@@ -8,7 +7,7 @@ import {
   GenerativeStarsIcon,
   TrashIcon,
   EyeIcon,
-  EyeOffIcon,
+  EyeOffIcon
 } from "@nimbus-ds/icons";
 import { Tag, Box, IconButton, TableColumnLayout } from "@nimbus-ds/components";
 import { DataTable } from "./DataTable";
@@ -23,15 +22,32 @@ export interface RowProps {
 
 type OrderProps = RowProps;
 
+const SAMPLE_CLIENTS = [
+  "Alice Johnson",
+  "Bruno Silva",
+  "Carla Costa",
+  "Daniel Santos",
+  "Elena Rocha",
+  "Felipe Lima",
+  "Gabriela Souza",
+  "Henrique Oliveira",
+  "Isabella Ferreira",
+  "Lucas Almeida"
+];
+
 export const generateOrders = (count: number): OrderProps[] => {
   const orders: OrderProps[] = [];
   for (let i = 1; i <= count; i += 1) {
+    const amount = (((i * 1379) % 9800) + 125) / 10;
     orders.push({
       id: i,
-      clientName: faker.name.fullName(),
-      total: faker.finance.amount(3, 100000, 2, "R$", true),
-      qty: faker.random.numeric(),
-      status: false,
+      clientName: SAMPLE_CLIENTS[(i - 1) % SAMPLE_CLIENTS.length],
+      total: `R$${amount.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })}`,
+      qty: String(((i * 3) % 9) + 1),
+      status: false
     });
   }
   return orders.reverse();
