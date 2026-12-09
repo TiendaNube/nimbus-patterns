@@ -7,18 +7,13 @@ export interface RowProps {
   status: boolean;
 }
 
-const SAMPLE_CLIENTS = [
+const LIST_SAMPLE_CLIENTS = [
   "Alice Johnson",
-  " Bruno Silva",
+  "Bruno Silva",
   "Carla Costa",
   "Daniel Santos",
-  "Elena Rocha",
-  " Felipe Lima",
-  "Gabriela Souza",
-  "Henrique Oliveira",
-  " Isabella Ferreira",
-  " Lucas Almeida"
-].map((name) => name.trim());
+  "Elena Rocha"
+];
 
 export const generateOrders = (count: number): RowProps[] => {
   const baseDate = new Date("2026-01-20T12:00:00Z");
@@ -30,11 +25,8 @@ export const generateOrders = (count: number): RowProps[] => {
     orders.push({
       id: i,
       date: orderDate,
-      clientName: SAMPLE_CLIENTS[(i - 1) % SAMPLE_CLIENTS.length],
-      total: `R$${amount.toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      })}`,
+      clientName: LIST_SAMPLE_CLIENTS[(i - 1) % LIST_SAMPLE_CLIENTS.length],
+      total: `R$${amount.toFixed(2)}`,
       qty: String(((i * 3) % 9) + 1),
       status: false
     });

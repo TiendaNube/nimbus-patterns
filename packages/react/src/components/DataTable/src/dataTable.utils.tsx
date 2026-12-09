@@ -22,12 +22,7 @@ export interface RowProps {
 
 type OrderProps = RowProps;
 
-const SAMPLE_CLIENTS = [
-  "Alice Johnson",
-  "Bruno Silva",
-  "Carla Costa",
-  "Daniel Santos",
-  "Elena Rocha",
+const TABLE_CUSTOMERS = [
   "Felipe Lima",
   "Gabriela Souza",
   "Henrique Oliveira",
@@ -35,23 +30,18 @@ const SAMPLE_CLIENTS = [
   "Lucas Almeida"
 ];
 
-export const generateOrders = (count: number): OrderProps[] => {
-  const orders: OrderProps[] = [];
-  for (let i = 1; i <= count; i += 1) {
-    const amount = (((i * 1379) % 9800) + 125) / 10;
-    orders.push({
-      id: i,
-      clientName: SAMPLE_CLIENTS[(i - 1) % SAMPLE_CLIENTS.length],
-      total: `R$${amount.toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      })}`,
-      qty: String(((i * 3) % 9) + 1),
+export const generateOrders = (count: number): OrderProps[] =>
+  Array.from({ length: count }, (_, idx) => {
+    const id = count - idx;
+    const cents = ((id * 2467) % 85000) + 500;
+    return {
+      id,
+      clientName: TABLE_CUSTOMERS[(id - 1) % TABLE_CUSTOMERS.length],
+      total: `R$${(cents / 100).toFixed(2)}`,
+      qty: String((id % 8) + 1),
       status: false
-    });
-  }
-  return orders.reverse();
-};
+    };
+  });
 
 export const DataTableRender = (args: any) => {
   const [rows, setRows] = useState<RowProps[]>(generateOrders(30));
