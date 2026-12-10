@@ -16,10 +16,13 @@ jobs:
   gate:
     runs-on: ubuntu-latest
 
+    # Fork PRs never get a preview, whatever their labels: the build runs PR
+    # code next to AWS credentials.
     # Every label fires `labeled`, but only one of them means "build this".
     if: >-
-      github.event.action != 'labeled' ||
-      github.event.label.name == 'storybook-preview'
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'labeled' ||
+      github.event.label.name == 'storybook-preview')
 
     # Narrowed from the default (which grants far more): this job only reads
     # the PR's changed-file list via `gh api`.
@@ -155,7 +158,9 @@ jobs:
 
   build-and-deploy:
     needs: gate
-    if: needs.gate.outputs.should_build == 'true'
+    if: >-
+      needs.gate.outputs.should_build == 'true' &&
+      github.event.pull_request.head.repo.full_name == github.repository
 
     # A called workflow can never get more than the caller grants: this must
     # match the permissions declared on the called job itself. id-token:write
