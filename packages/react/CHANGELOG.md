@@ -4,6 +4,10 @@ Nimbus is an open-source Design System created by Tiendanube / Nuvesmhop's team 
 
 ## Unreleased
 
+#### 🐛 Bug fixes
+
+- Fixed a stored XSS through link URLs and reverse tabnabbing on links opened in a new tab in `Editor` (`@nimbus-ds/editor`).
+
 #### 🎉 New features
 
 - Added the Norte UI appearance to `MenuButton` (`@nimbus-ds/menubutton`) and `Menu` (`@nimbus-ds/menu`) under the `next-norteui` and `next-norteui-dark` themes. Other themes render as before. ([#228](https://github.com/TiendaNube/nimbus-patterns/pull/228) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))

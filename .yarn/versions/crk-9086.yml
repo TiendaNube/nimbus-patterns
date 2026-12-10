@@ -1,0 +1,6 @@
+releases:
+  "@nimbus-ds/editor": patch
+  "@nimbus-ds/patterns": patch
+
+declined:
+  - nimbus-patterns
