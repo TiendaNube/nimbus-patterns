@@ -65,9 +65,9 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.20.2",
-    "@babel/node": "^7.20.7",
-    "@babel/preset-react": "^7.24.7",
+    "@babel/core": "^7.29.6",
+    "@babel/node": "^7.29.0",
+    "@babel/preset-react": "^7.29.0",
     "@commitlint/cli": "^17.2.0",
     "@commitlint/config-conventional": "^17.2.0",
     "@jest/types": "^29.2.1",
@@ -149,6 +149,10 @@
     "flatted": "^3.4.2",
     "picomatch": "^2.3.2",
     "esbuild": "^0.25.0",
+    "@babel/core": "^7.29.6",
+    "@babel/helpers": "^7.29.0",
+    "@babel/runtime": "^7.29.0",
+    "@babel/plugin-transform-modules-systemjs": "^7.29.4",
     "prismjs": "^1.30.0",
     "minimatch@npm:^3.0.4": "^3.1.3",
     "minimatch@npm:^3.0.5": "^3.1.3",
