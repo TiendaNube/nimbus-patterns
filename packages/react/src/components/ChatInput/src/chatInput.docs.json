@@ -43,6 +43,12 @@
           "required": true
         },
         {
+          "description": "Caps the textarea visual height to the given number of lines.\nWhen used together with autoGrow=true, the textarea will grow\nwith content up to this limit and then scroll.",
+          "type": "number",
+          "title": "maxLines",
+          "required": false
+        },
+        {
           "description": "Enable/disable textarea resize functionality",
           "default": true,
           "type": "boolean",
@@ -67,12 +73,6 @@
           "default": false,
           "type": "boolean",
           "title": "autoGrow",
-          "required": false
-        },
-        {
-          "description": "Caps the textarea visual height to the given number of lines.\nWhen used together with autoGrow=true, the textarea will grow\nwith content up to this limit and then scroll.",
-          "type": "number",
-          "title": "maxLines",
           "required": false
         },
         {
