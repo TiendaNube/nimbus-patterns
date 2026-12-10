@@ -24,6 +24,7 @@ try {
     "@nimbus-ds/webpack",
     "@nimbus-ds/patterns-webpack",
   ];
+  const turboExcludePackages = ["//", "@nimbus-ds/patterns-webpack"];
 
   let packagesToBuild: string[] = [];
 
@@ -55,7 +56,7 @@ try {
 
   const command = packageBuilder.getCommandBuildNPM(
     buildablePackages,
-    removePackages
+    turboExcludePackages
   );
   packageBuilder.execCommand(command);
 } catch (err: any) {
