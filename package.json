@@ -137,6 +137,10 @@
   "packageManager": "yarn@3.2.2",
   "resolutions": {
     "typescript-json-schema": "patch:typescript-json-schema@npm%3A0.55.0#./.yarn/patches/typescript-json-schema-npm-0.55.0-8fc27dfa81.patch",
+    "fsevents": "^2.3.3",
+    "node-gyp": "^13.2.0",
+    "tar": "^8.0.2",
+    "@tootallnate/once": "^2.0.1",
     "cross-spawn": "^7.1.1",
     "form-data": "^4.0.6",
     "socks": "^2.8.3",
