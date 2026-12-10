@@ -23,7 +23,7 @@
   "devDependencies": {
     "@nimbus-ds/webpack": "1.7.2-rc.1",
     "@types/webpack": "^5.28.0",
-    "@vanilla-extract/webpack-plugin": "^2.2.0",
+    "@vanilla-extract/webpack-plugin": "^2.3.27",
     "css-minimizer-webpack-plugin": "^4.2.2",
     "dashify": "^2.0.0",
     "dotenv": "^16.0.3",
