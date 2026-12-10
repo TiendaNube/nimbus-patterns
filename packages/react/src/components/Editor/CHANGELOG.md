@@ -2,6 +2,13 @@
 
 The editor component was built using the [Lexical](https://lexical.dev) API and was developed to be used in rich text fields.
 
+## Unreleased
+
+#### 🐛 Bug fixes
+
+- Fixed a stored XSS through link URLs. Links with a scheme other than `http`, `https`, `mailto`, `sms` or `tel` are replaced by `about:blank` when typed, pasted or loaded from HTML or JSON content.
+- Fixed reverse tabnabbing: links that open in a new tab now use `noopener noreferrer`.
+
 ## 2026-03-04 `1.2.1`
 
 #### 🐛 Bug fixes
