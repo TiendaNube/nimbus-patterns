@@ -39,22 +39,42 @@ jobs:
 
       - name: Publish RC packages
         run: |
-          IFS=',' read -ra PACKAGES <<< "${{ github.event.inputs.packages }}"
+          case "$INPUT_BUMP_TYPE" in
+            patch|minor|major) ;;
+            *)
+              echo "❌ Invalid bump type"
+              exit 1
+              ;;
+          esac
+
+          IFS=',' read -ra RAW_PACKAGES <<< "$INPUT_PACKAGES"
+          PACKAGES=()
+          PACKAGE_PATTERN='^@[a-z0-9-]+/[a-z0-9-]+$'
+          # Validate every name before publishing any of them.
+          for package in "${RAW_PACKAGES[@]}"; do
+            # Trim surrounding whitespace.
+            package="${package#"${package%%[![:space:]]*}"}"
+            package="${package%"${package##*[![:space:]]}"}"
+            [ -n "$package" ] || continue
+            if [[ ! "$package" =~ $PACKAGE_PATTERN ]]; then
+              printf '❌ Invalid package name: %q\n' "$package"
+              exit 1
+            fi
+            PACKAGES+=("$package")
+          done
+
           FAILED=0
           FAILED_PACKAGES=""
           for package in "${PACKAGES[@]}"; do
-            package=$(echo "$package" | xargs)
-            if [ -n "$package" ]; then
-              echo "📦 Publishing RC for $package with bump type: ${{ github.event.inputs.bump_type }}"
-              set +e
-              echo "y" | yarn publish:rc "$package" "${{ github.event.inputs.bump_type }}"
-              EXIT_CODE=$?
-              set -e
-              if [ $EXIT_CODE -ne 0 ]; then
-                echo "❌ Failed to publish $package (exit code: $EXIT_CODE)"
-                FAILED=$((FAILED + 1))
-                FAILED_PACKAGES="${FAILED_PACKAGES}${FAILED_PACKAGES:+, }$package"
-              fi
+            echo "📦 Publishing RC for $package with bump type: $INPUT_BUMP_TYPE"
+            set +e
+            echo "y" | yarn publish:rc "$package" "$INPUT_BUMP_TYPE"
+            EXIT_CODE=$?
+            set -e
+            if [ $EXIT_CODE -ne 0 ]; then
+              echo "❌ Failed to publish $package (exit code: $EXIT_CODE)"
+              FAILED=$((FAILED + 1))
+              FAILED_PACKAGES="${FAILED_PACKAGES}${FAILED_PACKAGES:+, }$package"
             fi
           done
           if [ $FAILED -gt 0 ]; then
@@ -67,4 +87,6 @@ jobs:
           fi
           echo "✅ All packages published successfully"
         env:
+          INPUT_PACKAGES: ${{ github.event.inputs.packages }}
+          INPUT_BUMP_TYPE: ${{ github.event.inputs.bump_type }}
           YARN_NPM_AUTH_TOKEN: ${{ secrets.NPM_AUTOMATION_PUBLISH }}
