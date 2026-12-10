@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { faker } from "@faker-js/faker";
 import {
   CheckCircleIcon,
   ChevronDownIcon,
@@ -8,7 +7,7 @@ import {
   GenerativeStarsIcon,
   TrashIcon,
   EyeIcon,
-  EyeOffIcon,
+  EyeOffIcon
 } from "@nimbus-ds/icons";
 import { Tag, Box, IconButton, TableColumnLayout } from "@nimbus-ds/components";
 import { DataTable } from "./DataTable";
@@ -23,19 +22,26 @@ export interface RowProps {
 
 type OrderProps = RowProps;
 
-export const generateOrders = (count: number): OrderProps[] => {
-  const orders: OrderProps[] = [];
-  for (let i = 1; i <= count; i += 1) {
-    orders.push({
-      id: i,
-      clientName: faker.name.fullName(),
-      total: faker.finance.amount(3, 100000, 2, "R$", true),
-      qty: faker.random.numeric(),
-      status: false,
-    });
-  }
-  return orders.reverse();
-};
+const TABLE_CUSTOMERS = [
+  "Felipe Lima",
+  "Gabriela Souza",
+  "Henrique Oliveira",
+  "Isabella Ferreira",
+  "Lucas Almeida"
+];
+
+export const generateOrders = (count: number): OrderProps[] =>
+  Array.from({ length: count }, (_, idx) => {
+    const id = count - idx;
+    const cents = ((id * 2467) % 85000) + 500;
+    return {
+      id,
+      clientName: TABLE_CUSTOMERS[(id - 1) % TABLE_CUSTOMERS.length],
+      total: `R$${(cents / 100).toFixed(2)}`,
+      qty: String((id % 8) + 1),
+      status: false
+    };
+  });
 
 export const DataTableRender = (args: any) => {
   const [rows, setRows] = useState<RowProps[]>(generateOrders(30));

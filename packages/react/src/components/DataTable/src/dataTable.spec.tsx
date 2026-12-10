@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 
 import { DataTable } from "./DataTable";
 import { DataTableProps } from "./dataTable.types";
+import { generateOrders } from "./dataTable.utils";
 
 const headerChildren = (
   <thead>
@@ -49,6 +50,14 @@ describe("GIVEN <DataTable />", () => {
     it("THEN should render footer correctly", () => {
       makeSut({ bulkActions: "Footer content" });
       expect(screen.getByText("Footer content")).toBeDefined();
+    });
+
+    it("THEN generateOrders returns deterministic sample rows in descending id order", () => {
+      const orders = generateOrders(3);
+      expect(orders).toHaveLength(3);
+      expect(orders[0].id).toBe(3);
+      expect(orders[2].id).toBe(1);
+      expect(orders[0].total).toMatch(/^R\$\d+\.\d{2}$/);
     });
   });
 });

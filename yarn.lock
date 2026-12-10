@@ -2659,13 +2659,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@faker-js/faker@npm:^7.6.0":
-  version: 7.6.0
-  resolution: "@faker-js/faker@npm:7.6.0"
-  checksum: 942af6221774e8c98a0eb6bc75265e05fb81a941170377666c3439aab9495dd321d6beedc5406f07e6ad44262b3e43c20961f666d116ad150b78e7437dd1bb2b
-  languageName: node
-  linkType: hard
-
 "@floating-ui/core@npm:^1.4.2":
   version: 1.5.0
   resolution: "@floating-ui/core@npm:1.5.0"
@@ -3557,8 +3550,6 @@ __metadata:
 "@nimbus-ds/data-list@workspace:^, @nimbus-ds/data-list@workspace:packages/react/src/components/DataList":
   version: 0.0.0-use.local
   resolution: "@nimbus-ds/data-list@workspace:packages/react/src/components/DataList"
-  dependencies:
-    "@faker-js/faker": ^7.6.0
   peerDependencies:
     "@nimbus-ds/components": ^5
     react: ^16.8 || ^17.0 || ^18.0 || ^19.0
@@ -3569,8 +3560,6 @@ __metadata:
 "@nimbus-ds/data-table@workspace:packages/react/src/components/DataTable":
   version: 0.0.0-use.local
   resolution: "@nimbus-ds/data-table@workspace:packages/react/src/components/DataTable"
-  dependencies:
-    "@faker-js/faker": ^7.6.0
   peerDependencies:
     "@nimbus-ds/components": ^5
     react: ^16.8 || ^17.0 || ^18.0 || ^19.0
