@@ -5,6 +5,10 @@ import { PencilIcon, TrashIcon, CloseIcon, CheckIcon } from "@nimbus-ds/icons";
 import { TOGGLE_LINK_COMMAND } from "@lexical/link";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { PopoverEditLinkProps } from "./popoverEditLink.types";
+import {
+  BLOCKED_URL,
+  sanitizeUrl,
+} from "../../../../actions/Link/link.definitions";
 
 const PopoverEditLink: React.FC<PopoverEditLinkProps> = ({
   linkUrl,
@@ -26,7 +30,13 @@ const PopoverEditLink: React.FC<PopoverEditLinkProps> = ({
       <Box>
         {!editLink && (
           <Box display="flex" gap="2">
-            <Link as="a" href={linkUrl} target="_blank" appearance="primary">
+            <Link
+              as="a"
+              href={sanitizeUrl(linkUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              appearance="primary"
+            >
               {linkUrl}
             </Link>
             <Box display="flex" gap="1">
@@ -70,7 +80,10 @@ const PopoverEditLink: React.FC<PopoverEditLinkProps> = ({
                 size="1.4rem"
                 disabled={!text.length}
                 onClick={() => {
-                  editor.dispatchCommand(TOGGLE_LINK_COMMAND, text);
+                  const safeUrl = sanitizeUrl(text);
+                  // Keeps the form open so the user can fix an unsafe URL.
+                  if (safeUrl === BLOCKED_URL) return;
+                  editor.dispatchCommand(TOGGLE_LINK_COMMAND, safeUrl);
                   handlePopover();
                 }}
               />

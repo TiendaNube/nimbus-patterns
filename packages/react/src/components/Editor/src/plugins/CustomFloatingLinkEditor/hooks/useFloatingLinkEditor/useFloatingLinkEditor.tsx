@@ -12,6 +12,10 @@ import { $isAutoLinkNode, $isLinkNode } from "@lexical/link";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 
 import { getSelectedNode } from "../../../../hooks";
+import {
+  BLOCKED_URL,
+  sanitizeUrl,
+} from "../../../../actions/Link/link.definitions";
 
 export const useFloatingLinkEditor = () => {
   const [editor] = useLexicalComposerContext();
@@ -65,7 +69,10 @@ export const useFloatingLinkEditor = () => {
                 (payload.metaKey || payload.ctrlKey)
               ) {
                 setIsLink(false);
-                window.open(linkNode.getURL(), "_blank");
+                const safeUrl = sanitizeUrl(linkNode.getURL());
+                if (safeUrl !== BLOCKED_URL) {
+                  window.open(safeUrl, "_blank", "noopener,noreferrer");
+                }
                 return true;
               }
               if ($isLinkNode(linkNode)) {
