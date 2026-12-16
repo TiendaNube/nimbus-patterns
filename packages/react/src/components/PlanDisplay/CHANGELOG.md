@@ -2,6 +2,19 @@
 
 PlanDisplay allows the user to present subscription plans and pricing. It features internal components to build plan cards with headers, prices, feature bullets, and footers — including featured-plan and gradient variants.
 
+## 2026-12-16 `1.2.2`
+
+#### 🐛 Bug fixes
+
+- Fixed the `PlanDisplay.Bullet` icon being centered against texts of two or more lines. It now stays on the first line.
+- Improved the contrast of disabled `PlanDisplay.Bullet`, so features a plan does not include are easier to read.
+- Improved the contrast of the previous price in `PlanDisplay.Price`.
+- Fixed the content of `PlanDisplay.Card` starting 2px lower and further in with `ribbonLabel`, and 3px with the deprecated `highlighted`, than in the other cards of the row.
+
+#### 📚 3rd party library updates
+
+- Moved `@nimbus-ds/styles` from dependency to peer dependency (`^9.7.0`, the first version that exports `useTheme`), so the pattern reads the theme of the application.
+
 ## 2026-10-13 `1.2.1`
 
 ### 🐛 Bug fixes
