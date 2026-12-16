@@ -54,7 +54,7 @@
   "subComponents": [
     {
       "name": "FormField.Select",
-      "totalProps": 9,
+      "totalProps": 10,
       "props": [
         {
           "description": "Optional label for the field component.",
@@ -111,6 +111,24 @@
           "type": "string",
           "title": "name",
           "required": true
+        },
+        {
+          "description": "Change the visual size of the select, or set the native number of visible\noptions with a numeric value.",
+          "default": "medium",
+          "anyOf": [
+            {
+              "enum": [
+                "medium",
+                "small"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "size",
+          "required": false
         },
         {
           "description": "Shows ai-generative appearance with active ai focus shadow.\nWhen true, this styling takes precedence over `appearance`.",
@@ -212,7 +230,7 @@
     },
     {
       "name": "FormField.Input",
-      "totalProps": 10,
+      "totalProps": 12,
       "props": [
         {
           "description": "Optional label for the field component.",
@@ -253,6 +271,12 @@
           "required": false
         },
         {
+          "description": "Static, non-interactive text displayed at the start of the input, inside\nthe same container (e.g. a currency symbol such as \"$\"). Unlike\n`append`, it renders as plain text and is never wrapped in a button.",
+          "type": "React.ReactNode",
+          "title": "prefix",
+          "required": false
+        },
+        {
           "description": "Disables the input, disallowing user interaction.",
           "type": "boolean",
           "title": "disabled",
@@ -279,6 +303,12 @@
           "description": "SVG icon to be displayed on input.",
           "type": "React.ReactNode",
           "title": "append",
+          "required": false
+        },
+        {
+          "description": "Static, non-interactive text displayed at the end of the input, inside\nthe same container (e.g. a unit of measure such as \"kg\" or \"%\").\nUnlike `append`, it renders as plain text and is never wrapped in a\nbutton.",
+          "type": "React.ReactNode",
+          "title": "suffix",
           "required": false
         },
         {

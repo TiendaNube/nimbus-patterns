@@ -185,6 +185,10 @@
                   "type": "string",
                   "title": "focus"
                 },
+                "focusVisible": {
+                  "type": "string",
+                  "title": "focusVisible"
+                },
                 "focusWithin": {
                   "type": "string",
                   "title": "focusWithin"
@@ -216,11 +220,16 @@
                 "xl": {
                   "type": "string",
                   "title": "xl"
+                },
+                "xxl": {
+                  "type": "string",
+                  "title": "xxl"
                 }
               },
               "additionalProperties": false,
               "propertyOrder": [
                 "focus",
+                "focusVisible",
                 "focusWithin",
                 "active",
                 "hover",
@@ -228,7 +237,8 @@
                 "xs",
                 "md",
                 "lg",
-                "xl"
+                "xl",
+                "xxl"
               ]
             },
             {
@@ -256,6 +266,18 @@
                   "type": "string",
                   "title": "focus"
                 },
+                "focusVisible": {
+                  "enum": [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "none"
+                  ],
+                  "type": "string",
+                  "title": "focusVisible"
+                },
                 "focusWithin": {
                   "enum": [
                     "1",
@@ -351,11 +373,24 @@
                   ],
                   "type": "string",
                   "title": "xl"
+                },
+                "xxl": {
+                  "enum": [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "none"
+                  ],
+                  "type": "string",
+                  "title": "xxl"
                 }
               },
               "additionalProperties": false,
               "propertyOrder": [
                 "focus",
+                "focusVisible",
                 "focusWithin",
                 "active",
                 "hover",
@@ -363,7 +398,8 @@
                 "xs",
                 "md",
                 "lg",
-                "xl"
+                "xl",
+                "xxl"
               ]
             },
             {
@@ -399,6 +435,18 @@
                   "type": "string",
                   "title": "focus"
                 },
+                "focusVisible": {
+                  "enum": [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "none"
+                  ],
+                  "type": "string",
+                  "title": "focusVisible"
+                },
                 "focusWithin": {
                   "enum": [
                     "1",
@@ -494,11 +542,24 @@
                   ],
                   "type": "string",
                   "title": "xl"
+                },
+                "xxl": {
+                  "enum": [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "none"
+                  ],
+                  "type": "string",
+                  "title": "xxl"
                 }
               },
               "additionalProperties": false,
               "propertyOrder": [
                 "focus",
+                "focusVisible",
                 "focusWithin",
                 "active",
                 "hover",
@@ -506,7 +567,8 @@
                 "xs",
                 "md",
                 "lg",
-                "xl"
+                "xl",
+                "xxl"
               ]
             },
             {
@@ -532,6 +594,7 @@
               "properties": {
                 "focus": {
                   "enum": [
+                    "ai-generative-interactiveHover",
                     "danger-interactive",
                     "danger-surface",
                     "danger-surfaceHighlight",
@@ -553,8 +616,33 @@
                   "type": "string",
                   "title": "focus"
                 },
+                "focusVisible": {
+                  "enum": [
+                    "ai-generative-interactiveHover",
+                    "danger-interactive",
+                    "danger-surface",
+                    "danger-surfaceHighlight",
+                    "neutral-interactive",
+                    "neutral-surface",
+                    "neutral-surfaceDisabled",
+                    "neutral-surfaceHighlight",
+                    "primary-interactive",
+                    "primary-surface",
+                    "primary-surfaceHighlight",
+                    "success-interactive",
+                    "success-surface",
+                    "success-surfaceHighlight",
+                    "transparent",
+                    "warning-interactive",
+                    "warning-surface",
+                    "warning-surfaceHighlight"
+                  ],
+                  "type": "string",
+                  "title": "focusVisible"
+                },
                 "focusWithin": {
                   "enum": [
+                    "ai-generative-interactiveHover",
                     "danger-interactive",
                     "danger-surface",
                     "danger-surfaceHighlight",
@@ -578,6 +666,7 @@
                 },
                 "active": {
                   "enum": [
+                    "ai-generative-interactiveHover",
                     "danger-interactive",
                     "danger-surface",
                     "danger-surfaceHighlight",
@@ -601,6 +690,7 @@
                 },
                 "hover": {
                   "enum": [
+                    "ai-generative-interactiveHover",
                     "danger-interactive",
                     "danger-surface",
                     "danger-surfaceHighlight",
@@ -624,6 +714,7 @@
                 },
                 "disabled": {
                   "enum": [
+                    "ai-generative-interactiveHover",
                     "danger-interactive",
                     "danger-surface",
                     "danger-surfaceHighlight",
@@ -647,6 +738,7 @@
                 },
                 "xs": {
                   "enum": [
+                    "ai-generative-interactiveHover",
                     "danger-interactive",
                     "danger-surface",
                     "danger-surfaceHighlight",
@@ -670,6 +762,7 @@
                 },
                 "md": {
                   "enum": [
+                    "ai-generative-interactiveHover",
                     "danger-interactive",
                     "danger-surface",
                     "danger-surfaceHighlight",
@@ -693,6 +786,7 @@
                 },
                 "lg": {
                   "enum": [
+                    "ai-generative-interactiveHover",
                     "danger-interactive",
                     "danger-surface",
                     "danger-surfaceHighlight",
@@ -716,6 +810,7 @@
                 },
                 "xl": {
                   "enum": [
+                    "ai-generative-interactiveHover",
                     "danger-interactive",
                     "danger-surface",
                     "danger-surfaceHighlight",
@@ -736,11 +831,36 @@
                   ],
                   "type": "string",
                   "title": "xl"
+                },
+                "xxl": {
+                  "enum": [
+                    "ai-generative-interactiveHover",
+                    "danger-interactive",
+                    "danger-surface",
+                    "danger-surfaceHighlight",
+                    "neutral-interactive",
+                    "neutral-surface",
+                    "neutral-surfaceDisabled",
+                    "neutral-surfaceHighlight",
+                    "primary-interactive",
+                    "primary-surface",
+                    "primary-surfaceHighlight",
+                    "success-interactive",
+                    "success-surface",
+                    "success-surfaceHighlight",
+                    "transparent",
+                    "warning-interactive",
+                    "warning-surface",
+                    "warning-surfaceHighlight"
+                  ],
+                  "type": "string",
+                  "title": "xxl"
                 }
               },
               "additionalProperties": false,
               "propertyOrder": [
                 "focus",
+                "focusVisible",
                 "focusWithin",
                 "active",
                 "hover",
@@ -748,11 +868,13 @@
                 "xs",
                 "md",
                 "lg",
-                "xl"
+                "xl",
+                "xxl"
               ]
             },
             {
               "enum": [
+                "ai-generative-interactiveHover",
                 "danger-interactive",
                 "danger-surface",
                 "danger-surfaceHighlight",
@@ -794,6 +916,17 @@
                   "type": "string",
                   "title": "focus"
                 },
+                "focusVisible": {
+                  "enum": [
+                    "dashed",
+                    "dotted",
+                    "hidden",
+                    "none",
+                    "solid"
+                  ],
+                  "type": "string",
+                  "title": "focusVisible"
+                },
                 "focusWithin": {
                   "enum": [
                     "dashed",
@@ -881,11 +1014,23 @@
                   ],
                   "type": "string",
                   "title": "xl"
+                },
+                "xxl": {
+                  "enum": [
+                    "dashed",
+                    "dotted",
+                    "hidden",
+                    "none",
+                    "solid"
+                  ],
+                  "type": "string",
+                  "title": "xxl"
                 }
               },
               "additionalProperties": false,
               "propertyOrder": [
                 "focus",
+                "focusVisible",
                 "focusWithin",
                 "active",
                 "hover",
@@ -893,7 +1038,8 @@
                 "xs",
                 "md",
                 "lg",
-                "xl"
+                "xl",
+                "xxl"
               ]
             },
             {
