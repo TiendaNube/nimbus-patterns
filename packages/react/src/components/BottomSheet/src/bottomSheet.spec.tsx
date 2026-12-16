@@ -1,3 +1,4 @@
+import fs from "fs";
 import React, { useState } from "react";
 import {
   act,
@@ -149,6 +150,21 @@ describe("GIVEN <BottomSheet />", () => {
 
       expect(panel.contains(popoverContent)).toBe(false);
       expect(panel.style.zIndex).toBe("");
+
+      // jsdom does not load the Nimbus stylesheet, so read the published rule.
+      const popoverClass = Array.from(
+        popoverContent.closest('[class*="nimbus-popover_content"]')
+          ?.classList ?? []
+      ).find((name) => name.startsWith("nimbus-popover_content"));
+      expect(popoverClass).toBeDefined();
+      const css = fs.readFileSync(
+        require.resolve("@nimbus-ds/styles/dist/index.css"),
+        "utf8"
+      );
+      const [, popoverRule] = css.split(`.${popoverClass}{`);
+      expect(popoverRule?.split("}")[0]).toMatch(
+        /z-index:(var\(--nimbus-zIndex-[1-9]\d*\)|[1-9]\d*)/
+      );
     });
 
     it("THEN a real Modal opened from inside the sheet should render above it, inside a real ThemeProvider", async () => {
