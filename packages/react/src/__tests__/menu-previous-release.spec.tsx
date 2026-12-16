@@ -29,7 +29,7 @@ const normalize = (html: string): string =>
     .replace(/«r[0-9a-zA-Z]+»|:r[0-9a-zA-Z]+:|_r_[0-9a-z]+_/g, ":r_id:")
     .replace(/__[a-z0-9]{5,}\b/g, "__h")
     .replace(
-      /<div id="nimbus-popover-floating"><div id=":r_id:" data-floating-ui-portal=""><\/div><\/div>/g,
+      /<div id="nimbus-popover-floating">(?:<div id=":r_id:" data-floating-ui-portal=""><\/div>)+<\/div>/g,
       ""
     );
 

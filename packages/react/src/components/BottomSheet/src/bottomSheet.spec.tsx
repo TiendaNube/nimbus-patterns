@@ -1,3 +1,4 @@
+import fs from "fs";
 import React, { useState } from "react";
 import {
   act,
@@ -101,11 +102,10 @@ describe("GIVEN <BottomSheet />", () => {
       // Regression test: Popover/Sidebar/Modal all portal into
       // refThemeProvider.current (Nimbus's <ThemeProvider> own wrapper div),
       // not document.body. Defaulting this sheet's portal to document.body
-      // put it outside that shared container and ahead of it in the DOM, so
-      // a Popover portaled inside the ThemeProvider div would render behind
-      // the sheet. This only reproduces with a real ThemeProvider present
-      // (as every real Nimbus app has) — without one, both fall back to
-      // document.body and happen to line up by coincidence.
+      // would put it outside that shared container, away from the theme and
+      // the stacking order of the other overlays. This only reproduces with a
+      // real ThemeProvider present (as every real Nimbus app has) — without
+      // one, both fall back to document.body and line up by coincidence.
       const user = userEvent.setup();
       const Story = () => {
         const [visible, setVisible] = useState(false);
@@ -139,19 +139,32 @@ describe("GIVEN <BottomSheet />", () => {
       expect(popoverContent).toBeInTheDocument();
 
       // The popover's floating content and the sheet's panel must share the
-      // same portal container (refThemeProvider's div), with the popover
-      // mounted after the panel, so it paints on top via DOM order.
+      // same portal container (refThemeProvider's div). Popover creates its
+      // portal root when it mounts, so it can come before the panel in the DOM:
+      // it paints on top through the z-index of its styles, which only works
+      // while it stays outside the panel and the panel sets no z-index.
       const panel = screen.getByRole("dialog");
       const sharedContainer = panel.parentElement;
       expect(sharedContainer).not.toBeNull();
       expect(sharedContainer?.contains(popoverContent)).toBe(true);
 
-      const children = Array.from(sharedContainer?.children ?? []);
-      const panelIndex = children.indexOf(panel);
-      const popoverFloatingIndex = children.findIndex((el) =>
-        el.contains(popoverContent)
+      expect(panel.contains(popoverContent)).toBe(false);
+      expect(panel.style.zIndex).toBe("");
+
+      // jsdom does not load the Nimbus stylesheet, so read the published rule.
+      const popoverClass = Array.from(
+        popoverContent.closest('[class*="nimbus-popover_content"]')
+          ?.classList ?? []
+      ).find((name) => name.startsWith("nimbus-popover_content"));
+      expect(popoverClass).toBeDefined();
+      const css = fs.readFileSync(
+        require.resolve("@nimbus-ds/styles/dist/index.css"),
+        "utf8"
       );
-      expect(popoverFloatingIndex).toBeGreaterThan(panelIndex);
+      const [, popoverRule] = css.split(`.${popoverClass}{`);
+      expect(popoverRule?.split("}")[0]).toMatch(
+        /z-index:(var\(--nimbus-zIndex-[1-9]\d*\)|[1-9]\d*)/
+      );
     });
 
     it("THEN a real Modal opened from inside the sheet should render above it, inside a real ThemeProvider", async () => {

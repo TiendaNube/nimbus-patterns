@@ -3,6 +3,12 @@
 This is the log of notable changes to the Nimbus Patterns that are developer-facing.
 Package-specific changes not released in any package will be added here just before the release. Until then, you can find them in changelogs of the individual packages (see [packages](./packages) directory).
 
+## 2026-12-16
+
+#### 📚 3rd party library updates
+
+- Updated the `@nimbus-ds/components` devDependency to `5.74.0`, `@nimbus-ds/styles` to `9.81.0`, `@nimbus-ds/tokens` to `9.8.0` and `@nimbus-ds/icons` to `1.28.0`, and deduplicated them in the lockfile so every pattern is built and tested with the same versions. ([#263](https://github.com/TiendaNube/nimbus-patterns/pull/263) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-11-25
 
 #### 📚 3rd party library updates

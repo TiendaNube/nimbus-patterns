@@ -2322,20 +2322,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@floating-ui/react@npm:^0.26.0":
-  version: 0.26.0
-  resolution: "@floating-ui/react@npm:0.26.0"
-  dependencies:
-    "@floating-ui/react-dom": "npm:^2.0.2"
-    "@floating-ui/utils": "npm:^0.1.5"
-    tabbable: "npm:^6.0.1"
-  peerDependencies:
-    react: ">=16.8.0"
-    react-dom: ">=16.8.0"
-  checksum: f3a49868194ff3d097aec317491790fe0794028674b0bb6ce38113bb6934f21e8118cd7319a1f0ca0b2bbd74f2891f3412fbd66cd5f5115f3f9e0b620b3b6fa3
-  languageName: node
-  linkType: hard
-
 "@floating-ui/react@npm:^0.26.1":
   version: 0.26.1
   resolution: "@floating-ui/react@npm:0.26.1"
@@ -3345,30 +3331,18 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@nimbus-ds/components@npm:5.56.1":
-  version: 5.56.1
-  resolution: "@nimbus-ds/components@npm:5.56.1"
+"@nimbus-ds/components@npm:5.74.0, @nimbus-ds/components@npm:^5":
+  version: 5.74.0
+  resolution: "@nimbus-ds/components@npm:5.74.0"
   dependencies:
     "@floating-ui/react": ^0.27.5
-    "@nimbus-ds/icons": ^1.17.0
+    "@nimbus-ds/icons": ^1.28.0
     react-indiana-drag-scroll: ^2.2.0
   peerDependencies:
+    "@nimbus-ds/styles": ^9.80.0
     react: ^16.8 || ^17.0 || ^18.0 || ^19.0
     react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0
-  checksum: 971e15fc298609a2e0d6fc08f6bdb91db1d4dd2fda63afde15d4386d030e0257e2f8f3420875a5f43e59a528c728684015bc839500721b95b1f5e493c4d33052
-  languageName: node
-  linkType: hard
-
-"@nimbus-ds/components@npm:^5":
-  version: 5.10.0
-  resolution: "@nimbus-ds/components@npm:5.10.0"
-  dependencies:
-    "@floating-ui/react": "npm:^0.26.0"
-    "@nimbus-ds/icons": "npm:^1.7.0"
-  peerDependencies:
-    react: ^16.8 || ^17.0 || ^18.0
-    react-dom: ^16.8 || ^17.0 || ^18.0
-  checksum: b136c337fb07094b8fbfc89d72bab74f9169039c9a7722f133f4725944b032eabb15f1b1544255ae4d282809eda209b6c56a0ba66777cac629f1c87adb0c4c17
+  checksum: ed8f881570b8ebdf81215764cd79b7616299fa4ebe3c2f63d32f7abbec84904dd14e33bafb386acba4ac4ee949dd542b0cc6f3d638178ce3c482cfc8338fa771
   languageName: node
   linkType: hard
 
@@ -3460,35 +3434,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@nimbus-ds/icons@npm:^1":
-  version: 1.4.0
-  resolution: "@nimbus-ds/icons@npm:1.4.0"
-  checksum: dfdac1dc1fde65f3f94d357e181d15ae791d2f0821c847e13b800e889bd047928bdfb10773bea5f400f7ca11e284b23632803c520cd35e89a11cf3ad29cc02f4
-  languageName: node
-  linkType: hard
-
-"@nimbus-ds/icons@npm:^1.15.1":
-  version: 1.15.1
-  resolution: "@nimbus-ds/icons@npm:1.15.1"
+"@nimbus-ds/icons@npm:^1, @nimbus-ds/icons@npm:^1.28.0":
+  version: 1.28.0
+  resolution: "@nimbus-ds/icons@npm:1.28.0"
   peerDependencies:
     react: ^16.8 || ^17.0 || ^18.0 || ^19.0
-  checksum: ae5478aba8024b2f9b90f0e7fb0ada8d13fafbbc38b61308f40ca8b76c7e3192293704282d7339596b6656a9d982275265ace7732a3a47533a6de0734ab67ad0
-  languageName: node
-  linkType: hard
-
-"@nimbus-ds/icons@npm:^1.17.0":
-  version: 1.17.0
-  resolution: "@nimbus-ds/icons@npm:1.17.0"
-  peerDependencies:
-    react: ^16.8 || ^17.0 || ^18.0 || ^19.0
-  checksum: d9b5d7a95c81815cf85a92a6c4803573b6aef045a585d7177581358de7265feed30fc0f66d89c5895b5a427161c746af0c433d467691a69443b46ca2d7c10220
-  languageName: node
-  linkType: hard
-
-"@nimbus-ds/icons@npm:^1.7.0":
-  version: 1.7.0
-  resolution: "@nimbus-ds/icons@npm:1.7.0"
-  checksum: 64646f6988874855729b88270192783e236ed3150fd4ff840b86e5f56de2eada444c3236223d1cc825333ebdb04957cd21410af2d656353be1cfad8bcc593ae2
+  checksum: 0a27ad548bde025ebd1f88b70afcf15d88ae5ffcecaf1d79b5026969add1c02f951fa2225e37965911cb8c4656b293e441ca1e627b6a6b3e3d53c7a22a8f26b4
   languageName: node
   linkType: hard
 
@@ -3706,17 +3657,10 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@nimbus-ds/styles@npm:9.74.1":
-  version: 9.74.1
-  resolution: "@nimbus-ds/styles@npm:9.74.1"
-  checksum: 1de017b3557d8a7e32fe5d803a463cde0ee8317888099ebd576a566bb0cf71c7dd0e260ea0c8e2a13efa3c6c363d081bf127dbbf3d1d3725146ba832cf12a0a1
-  languageName: node
-  linkType: hard
-
-"@nimbus-ds/styles@npm:^9.11.0":
-  version: 9.11.0
-  resolution: "@nimbus-ds/styles@npm:9.11.0"
-  checksum: 4ebce6f620277c8f555920b4fca53bfdca02eebf09457f90f9ae47254f51e36a75e29d83b992b934fa47a2acedf592fdb4055b9317b154bca3a95e06a8c8f7d2
+"@nimbus-ds/styles@npm:9.81.0, @nimbus-ds/styles@npm:^9.11.0":
+  version: 9.81.0
+  resolution: "@nimbus-ds/styles@npm:9.81.0"
+  checksum: e50fd650c4620133f551de7c1206ebc4762d3bb54ee57335618300ad029598d1e102c8898b31ac814ec5d3c2a4e6520d6fe0128ed69781c54035fe1365b70945
   languageName: node
   linkType: hard
 
@@ -3743,24 +3687,10 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@nimbus-ds/tokens@npm:^9.0.0":
-  version: 9.0.0
-  resolution: "@nimbus-ds/tokens@npm:9.0.0"
-  checksum: be832f91c7ab225a47db0c34535c85b75ae53d825e94c5ed82ab0780724256e72ca7eb26c92df23fd1cf48cb8cbfc4f498e0a67c45b0a9176214aa5d5ea23fa0
-  languageName: node
-  linkType: hard
-
-"@nimbus-ds/tokens@npm:^9.1.0":
-  version: 9.1.0
-  resolution: "@nimbus-ds/tokens@npm:9.1.0"
-  checksum: 42e4ad8c73588b93754a2a0bb6868b1c43fb306b4ccfb493e26237a7425bbfec3d4682fe922f760822fa49b5adf0ae996fcbd32ea7983803317be1e5acba9829
-  languageName: node
-  linkType: hard
-
-"@nimbus-ds/tokens@npm:^9.5.0":
-  version: 9.5.0
-  resolution: "@nimbus-ds/tokens@npm:9.5.0"
-  checksum: 22605538f3abf5eac52d648aebfa18a75b95b4d853cbe14761d8aaff4aca8ed0e94c0de70e50565fd061be40f25544148cfb2e5f0fa5fcf95b46d3d35051b236
+"@nimbus-ds/tokens@npm:^9.0.0, @nimbus-ds/tokens@npm:^9.1.0, @nimbus-ds/tokens@npm:^9.5.0, @nimbus-ds/tokens@npm:^9.8.0":
+  version: 9.8.0
+  resolution: "@nimbus-ds/tokens@npm:9.8.0"
+  checksum: 414d3acb783b39191774438a291ccc63bdef2e86d29d95aee8890d0763f8cf14ebd2bd6581cebe9c3615f0b17335595ffb69cecf8f14a061ba60476aaded45d4
   languageName: node
   linkType: hard
 
@@ -11929,11 +11859,11 @@ __metadata:
     "@commitlint/config-conventional": ^17.2.0
     "@jest/types": ^29.2.1
     "@mdx-js/react": ^3.0.0
-    "@nimbus-ds/components": 5.56.1
-    "@nimbus-ds/icons": ^1.15.1
+    "@nimbus-ds/components": 5.74.0
+    "@nimbus-ds/icons": ^1.28.0
     "@nimbus-ds/scripts": ^1.11.0
-    "@nimbus-ds/styles": 9.74.1
-    "@nimbus-ds/tokens": ^9.5.0
+    "@nimbus-ds/styles": 9.81.0
+    "@nimbus-ds/tokens": ^9.8.0
     "@storybook/addon-docs": ^8.6.19
     "@storybook/addon-essentials": ^8.6.19
     "@storybook/addon-interactions": ^8.6.19
