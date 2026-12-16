@@ -3,9 +3,14 @@ import { Box, Text, Title } from "@nimbus-ds/components";
 import { Theme, useTheme } from "@nimbus-ds/styles";
 import { PlanDisplayCardPriceProps } from "./planDisplayCardPrice.types";
 
-// `neutral-textDisabled` stays below 4.5:1 on the dark backgrounds, so dark themes use the
-// next text color up.
-const DARK_THEMES: Theme[] = ["dark", "next-dark", "next-norteui-dark"];
+// Themes where `neutral-textDisabled` stays below 4.5:1 on the card background, so the
+// previous price uses `neutral-textLow` instead.
+const LOW_CONTRAST_THEMES: Theme[] = [
+  "dark",
+  "next-dark",
+  "next-norteui",
+  "next-norteui-dark",
+];
 
 const PlanDisplayCardPrice: React.FC<PlanDisplayCardPriceProps> = ({
   price,
@@ -14,7 +19,9 @@ const PlanDisplayCardPrice: React.FC<PlanDisplayCardPriceProps> = ({
   annualNote,
 }) => {
   const { currentTheme } = useTheme();
-  const isDark = DARK_THEMES.includes(currentTheme);
+  const previousPriceColor = LOW_CONTRAST_THEMES.includes(currentTheme)
+    ? "neutral-textLow"
+    : "neutral-textDisabled";
 
   return (
     <Box display="flex" flexDirection="column" gap="2">
@@ -26,7 +33,7 @@ const PlanDisplayCardPrice: React.FC<PlanDisplayCardPriceProps> = ({
           <Text
             as="span"
             fontSize="base"
-            color={isDark ? "neutral-textLow" : "neutral-textDisabled"}
+            color={previousPriceColor}
             textDecoration="line-through"
           >
             {previousPrice}

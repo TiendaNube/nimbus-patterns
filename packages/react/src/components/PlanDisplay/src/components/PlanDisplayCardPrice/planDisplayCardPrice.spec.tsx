@@ -42,7 +42,7 @@ describe("GIVEN <PlanDisplayCardPrice />", () => {
     it.each<[Theme, string]>([
       ["base", "neutral-textDisabled"],
       ["next", "neutral-textDisabled"],
-      ["next-norteui", "neutral-textDisabled"],
+      ["next-norteui", "neutral-textLow"],
       ["dark", "neutral-textLow"],
       ["next-dark", "neutral-textLow"],
       ["next-norteui-dark", "neutral-textLow"],
