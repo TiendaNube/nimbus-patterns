@@ -7,7 +7,7 @@ Package-specific changes not released in any package will be added here just bef
 
 #### 📚 3rd party library updates
 
-- Updated the `@nimbus-ds/components` devDependency to `5.74.0`, `@nimbus-ds/styles` to `9.81.0`, `@nimbus-ds/tokens` to `9.8.0` and `@nimbus-ds/icons` to `1.28.0`, and deduplicated them in the lockfile so every pattern is built and tested with the same versions.
+- Updated the `@nimbus-ds/components` devDependency to `5.74.0`, `@nimbus-ds/styles` to `9.81.0`, `@nimbus-ds/tokens` to `9.8.0` and `@nimbus-ds/icons` to `1.28.0`, and deduplicated them in the lockfile so every pattern is built and tested with the same versions. ([#263](https://github.com/TiendaNube/nimbus-patterns/pull/263) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-25
 
