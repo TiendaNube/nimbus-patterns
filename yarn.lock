@@ -3581,11 +3581,11 @@ __metadata:
   resolution: "@nimbus-ds/plan-display@workspace:packages/react/src/components/PlanDisplay"
   dependencies:
     "@nimbus-ds/layout": "workspace:^"
-    "@nimbus-ds/styles": ^9.11.0
     "@nimbus-ds/tokens": ^9.1.0
   peerDependencies:
     "@nimbus-ds/components": ^5
     "@nimbus-ds/icons": ^1
+    "@nimbus-ds/styles": ^9.7.0
     react: ^16.8 || ^17.0 || ^18.0 || ^19.0
     react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0
   languageName: unknown

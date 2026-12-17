@@ -1,41 +1,57 @@
 import React from "react";
 import { Box, Text, Title } from "@nimbus-ds/components";
+import { Theme, useTheme } from "@nimbus-ds/styles";
 import { PlanDisplayCardPriceProps } from "./planDisplayCardPrice.types";
+
+// Themes where `neutral-textDisabled` stays below 4.5:1 on the card background, so the
+// previous price uses `neutral-textLow` instead.
+const LOW_CONTRAST_THEMES: Theme[] = [
+  "dark",
+  "next-dark",
+  "next-norteui",
+  "next-norteui-dark",
+];
 
 const PlanDisplayCardPrice: React.FC<PlanDisplayCardPriceProps> = ({
   price,
   previousPrice,
   period,
   annualNote,
-}) => (
-  <Box display="flex" flexDirection="column" gap="2">
-    <Box display="flex" alignItems="center" gap="0-5">
-      <Title as="h3" color="neutral-textHigh">
-        {price}
-      </Title>
-      {previousPrice && (
-        <Text as="span" fontSize="base" textDecoration="line-through">
-          {/* `neutral-interactivePressed` is not exposed by Text's `color` prop, so this one
-              token is applied via its CSS variable. The line-through is a Text prop. */}
-          <span
-            style={{ color: "var(--nimbus-colors-neutral-interactivePressed)" }}
+}) => {
+  const { currentTheme } = useTheme();
+  const previousPriceColor = LOW_CONTRAST_THEMES.includes(currentTheme)
+    ? "neutral-textLow"
+    : "neutral-textDisabled";
+
+  return (
+    <Box display="flex" flexDirection="column" gap="2">
+      <Box display="flex" alignItems="center" gap="0-5">
+        <Title as="h3" color="neutral-textHigh">
+          {price}
+        </Title>
+        {previousPrice && (
+          <Text
+            as="span"
+            fontSize="base"
+            color={previousPriceColor}
+            textDecoration="line-through"
           >
             {previousPrice}
-          </span>
-        </Text>
-      )}
-      {period && (
-        <Text as="span" color="neutral-textHigh">
-          {period}
+          </Text>
+        )}
+        {period && (
+          <Text as="span" color="neutral-textHigh">
+            {period}
+          </Text>
+        )}
+      </Box>
+      {annualNote && (
+        <Text as="p" fontSize="caption" color="neutral-textLow">
+          {annualNote}
         </Text>
       )}
     </Box>
-    {annualNote && (
-      <Text as="p" fontSize="caption" color="neutral-textLow">
-        {annualNote}
-      </Text>
-    )}
-  </Box>
-);
+  );
+};
 
 export { PlanDisplayCardPrice };

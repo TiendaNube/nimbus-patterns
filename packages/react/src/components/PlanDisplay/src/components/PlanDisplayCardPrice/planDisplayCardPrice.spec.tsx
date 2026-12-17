@@ -1,5 +1,6 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
+import { Theme, ThemeProvider } from "@nimbus-ds/styles";
 
 import { PlanDisplayCardPrice } from "./PlanDisplayCardPrice";
 import { PlanDisplayCardPriceProps } from "./planDisplayCardPrice.types";
@@ -28,6 +29,31 @@ describe("GIVEN <PlanDisplayCardPrice />", () => {
       expect(screen.getByText("$29.999")).toBeDefined();
       expect(screen.getByText("/mes")).toBeDefined();
       expect(screen.getByText("$269.990/año")).toBeDefined();
+    });
+
+    it("SHOULD use the disabled text color on previousPrice without a theme provider", () => {
+      makeSut({ price: "$24.999", previousPrice: "$29.999" });
+
+      expect(screen.getByText("$29.999").outerHTML).toContain(
+        "neutral-textDisabled"
+      );
+    });
+
+    it.each<[Theme, string]>([
+      ["base", "neutral-textDisabled"],
+      ["next", "neutral-textDisabled"],
+      ["next-norteui", "neutral-textLow"],
+      ["dark", "neutral-textLow"],
+      ["next-dark", "neutral-textLow"],
+      ["next-norteui-dark", "neutral-textLow"],
+    ])("SHOULD color previousPrice under %s with %s", (theme, color) => {
+      render(
+        <ThemeProvider theme={theme}>
+          <PlanDisplayCardPrice price="$24.999" previousPrice="$29.999" />
+        </ThemeProvider>
+      );
+
+      expect(screen.getByText("$29.999").outerHTML).toContain(color);
     });
 
     it("SHOULD NOT render previousPrice, period or annualNote when omitted", () => {

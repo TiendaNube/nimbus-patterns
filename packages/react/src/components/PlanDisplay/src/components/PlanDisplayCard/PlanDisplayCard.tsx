@@ -26,8 +26,19 @@ const RIBBON_WRAPPER_STYLE: React.CSSProperties = {
 };
 
 type SurfaceTreatment = Partial<
-  Pick<BoxProps, "borderColor" | "borderStyle" | "borderWidth" | "boxShadow">
+  Pick<
+    BoxProps,
+    "borderColor" | "borderStyle" | "borderWidth" | "boxShadow" | "padding"
+  >
 >;
+
+// The border takes up space inside the card, so each bordered surface subtracts its border
+// width from the padding. Border + padding always adds up to `spacing-4`, the padding of the
+// default surface, and the content of every card in a row starts at the same point.
+// No spacing token equals `spacing-4` minus 3px, so it is calculated from the two tokens. Box
+// forwards the value as is, but types `padding` as token names only, hence the cast.
+const LEGACY_HIGHLIGHT_PADDING =
+  "calc(var(--nimbus-spacing-4) - var(--nimbus-shape-border-width-3))" as string as BoxProps["padding"];
 
 // Plain constants rather than a helper function on purpose: once the package is bundled and
 // minified, a single-use helper gets inlined into the component as an IIFE, and a consumer
@@ -38,6 +49,8 @@ const RIBBON_SURFACE: SurfaceTreatment = {
   borderColor: "primary-interactive",
   borderStyle: "solid",
   borderWidth: "2",
+  // 14px, which is `spacing-4` (16px) minus the 2px border.
+  padding: "3-5",
 };
 
 const LEGACY_HIGHLIGHT_SURFACE: SurfaceTreatment = {
@@ -45,9 +58,10 @@ const LEGACY_HIGHLIGHT_SURFACE: SurfaceTreatment = {
   borderStyle: "solid",
   borderWidth: "3",
   boxShadow: "3",
+  padding: LEGACY_HIGHLIGHT_PADDING,
 };
 
-const DEFAULT_SURFACE: SurfaceTreatment = { boxShadow: "2" };
+const DEFAULT_SURFACE: SurfaceTreatment = { boxShadow: "2", padding: "4" };
 
 const PlanDisplayCard: React.FC<PlanDisplayCardProps> = ({
   highlighted,
@@ -98,7 +112,6 @@ const PlanDisplayCard: React.FC<PlanDisplayCardProps> = ({
         flex="1 1 auto"
         display="flex"
         flexDirection="column"
-        padding="4"
         backgroundColor="neutral-background"
         backgroundImage={
           gradient && !hasRibbon ? GRADIENT_BACKGROUND : undefined

@@ -71,6 +71,43 @@ describe("GIVEN <PlanDisplayCard />", () => {
       expect(screen.getByText("Body content")).toBeDefined();
     });
 
+    it.each([
+      ["default", {}, { padding: "4" }],
+      ["gradient", { gradient: true }, { padding: "4" }],
+      [
+        "ribbon",
+        { ribbonLabel: "Más escogido" },
+        { borderWidth: "2", padding: "3-5" },
+      ],
+      [
+        "highlighted",
+        { highlighted: true },
+        {
+          borderWidth: "3",
+          padding:
+            "calc(var(--nimbus-spacing-4) - var(--nimbus-shape-border-width-3))",
+        },
+      ],
+    ])(
+      "SHOULD subtract the border from the padding on the %s surface",
+      (_, props, expected) => {
+        renderSut(props);
+
+        expect(getBoxProps()).toEqual(
+          expect.arrayContaining([expect.objectContaining(expected)])
+        );
+      }
+    );
+
+    // `padding` is typed as token names only, so this relies on Box forwarding other values.
+    it("SHOULD get the calculated highlighted padding through Box untouched", () => {
+      const { container } = renderSut({ highlighted: true });
+
+      expect(container.innerHTML).toContain(
+        "calc(var(--nimbus-spacing-4) - var(--nimbus-shape-border-width-3))"
+      );
+    });
+
     it("SHOULD apply the gradient background when gradient is set", () => {
       const { container } = renderSut({ gradient: true });
 
