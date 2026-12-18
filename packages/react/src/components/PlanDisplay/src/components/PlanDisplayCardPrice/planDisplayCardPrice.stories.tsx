@@ -48,3 +48,22 @@ export const withAnnualNote: Story = {
     ),
   },
 };
+
+/**
+ * Long price, previous price and period in a 225px card: the parts that do not fit move to the
+ * next line whole, instead of breaking inside ("+ IVA" over "/mes").
+ */
+export const longPriceInNarrowCard: Story = {
+  args: {
+    price: "$219.990",
+    previousPrice: "$259.990",
+    period: "+ IVA /mes",
+  },
+  decorators: [
+    (StoryComponent) => (
+      <div style={{ width: 225 }}>
+        <StoryComponent />
+      </div>
+    ),
+  ],
+};
