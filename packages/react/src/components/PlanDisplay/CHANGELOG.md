@@ -6,8 +6,8 @@ PlanDisplay allows the user to present subscription plans and pricing. It featur
 
 #### 🐛 Bug fixes
 
-- Fixed the plan name (`subtitle`) of `PlanDisplay.Header` not being a heading, so screen reader users moving between headings heard the prices without their plan. It is now an `h3`, with the same look. ([#268](https://github.com/TiendaNube/nimbus-patterns/pull/268) by [@noecondoleo](https://github.com/noecondoleo))
-- The `price` of `PlanDisplay.Price` is no longer exposed as a heading, with the same look. Tests that find it with `getByRole("heading")` need to look for its text instead. ([#268](https://github.com/TiendaNube/nimbus-patterns/pull/268) by [@noecondoleo](https://github.com/noecondoleo))
+- Fixed the plan name in `PlanDisplay.Header` not being announced as a heading by screen readers. The look did not change. ([#268](https://github.com/TiendaNube/nimbus-patterns/pull/268) by [@noecondoleo](https://github.com/noecondoleo))
+- Removed the heading semantics from the price in `PlanDisplay.Price`, so each card has a single heading: its plan name. The look did not change. ([#268](https://github.com/TiendaNube/nimbus-patterns/pull/268) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-16 `1.2.2`
 

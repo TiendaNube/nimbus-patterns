@@ -40,7 +40,7 @@ describe("GIVEN <PlanDisplayCardHeader />", () => {
 
     it.each([
       ["without tag", undefined],
-      ["with tag", <span>Plan actual</span>],
+      ["with tag", <Text as="span">Plan actual</Text>],
     ])("SHOULD render the subtitle as a level 3 heading %s", (_, tag) => {
       makeSut({ subtitle: "Esencial", title: <Text>Title</Text>, tag });
 

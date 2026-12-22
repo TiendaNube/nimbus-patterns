@@ -23,7 +23,8 @@ $ npm install @nimbus-ds/plan-display
   level 3 heading of the card. Pass an optional `tag` slot (e.g. a `<Tag>` like `"Plan actual"`) shown to
   the right of the subtitle.
 - `PlanDisplay.Price` — renders the `price` and optional `previousPrice` (line-through), `period`
-  (e.g. `"/mes"`) and `annualNote`. Typically passed as the Header `title`. The price is not a heading.
+  (e.g. `"/mes"`) and `annualNote`. Typically passed as the Header `title`. The price is not a heading,
+  so tests need to find it by its text and not with `getByRole("heading")`.
 - `PlanDisplay.Content` — wraps the plan bullets and supporting content.
 - `PlanDisplay.Bullet` — a feature row with an `icon`, optional `disabled` state and an optional inline
   `badge` slot (e.g. a `<Tag>` like `"Nuevo"`).
