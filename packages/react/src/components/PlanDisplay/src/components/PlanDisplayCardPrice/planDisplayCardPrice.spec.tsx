@@ -62,6 +62,20 @@ describe("GIVEN <PlanDisplayCardPrice />", () => {
       expect(screen.getByText("$29.999").outerHTML).toContain(color);
     });
 
+    it("SHOULD let the parts of the price row wrap", () => {
+      makeSut({
+        price: "$219.990",
+        previousPrice: "$259.990",
+        period: "+ IVA /mes",
+      });
+
+      const row = screen.getByText("$219.990").parentElement;
+
+      expect(row?.className).toContain("flexWrap-wrap");
+      expect(screen.getByText("$259.990").parentElement).toBe(row);
+      expect(screen.getByText("+ IVA /mes").parentElement).toBe(row);
+    });
+
     it("SHOULD NOT render previousPrice, period or annualNote when omitted", () => {
       makeSut({ price: "$999" });
 
