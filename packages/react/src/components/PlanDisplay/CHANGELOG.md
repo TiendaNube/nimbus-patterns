@@ -2,7 +2,7 @@
 
 PlanDisplay allows the user to present subscription plans and pricing. It features internal components to build plan cards with headers, prices, feature bullets, and footers — including featured-plan and gradient variants.
 
-## 2026-12-18 `1.2.3`
+## 2026-12-22 `1.2.3`
 
 #### 🐛 Bug fixes
 
