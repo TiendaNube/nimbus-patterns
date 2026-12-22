@@ -25,32 +25,24 @@ const PlanDisplayCardPrice: React.FC<PlanDisplayCardPriceProps> = ({
 
   return (
     <Box display="flex" flexDirection="column" gap="2">
-      {/* When the row does not fit, whole parts move to the next line instead of breaking
-          inside: each part keeps its own width (`flexShrink="0"`) and the row wraps. */}
       <Box display="flex" flexWrap="wrap" alignItems="center" gap="0-5">
-        <Box flexShrink="0">
-          <Title as="h3" color="neutral-textHigh">
-            {price}
-          </Title>
-        </Box>
+        <Title as="h3" color="neutral-textHigh">
+          {price}
+        </Title>
         {previousPrice && (
-          <Box flexShrink="0">
-            <Text
-              as="span"
-              fontSize="base"
-              color={previousPriceColor}
-              textDecoration="line-through"
-            >
-              {previousPrice}
-            </Text>
-          </Box>
+          <Text
+            as="span"
+            fontSize="base"
+            color={previousPriceColor}
+            textDecoration="line-through"
+          >
+            {previousPrice}
+          </Text>
         )}
         {period && (
-          <Box flexShrink="0">
-            <Text as="span" color="neutral-textHigh">
-              {period}
-            </Text>
-          </Box>
+          <Text as="span" color="neutral-textHigh">
+            {period}
+          </Text>
         )}
       </Box>
       {annualNote && (

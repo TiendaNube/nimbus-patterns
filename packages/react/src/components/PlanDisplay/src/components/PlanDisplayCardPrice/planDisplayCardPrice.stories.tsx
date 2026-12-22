@@ -50,20 +50,41 @@ export const withAnnualNote: Story = {
 };
 
 /**
- * Long price, previous price and period in a 225px card: the parts that do not fit move to the
- * next line whole, instead of breaking inside ("+ IVA" over "/mes").
+ * Long parts in a 225px `PlanDisplay.Card`, which leaves 193px for the row. Parts that do not fit
+ * move to the next line, and a part longer than the row breaks into lines instead of being cut.
  */
 export const longPriceInNarrowCard: Story = {
-  args: {
-    price: "$219.990",
-    previousPrice: "$259.990",
-    period: "+ IVA /mes",
-  },
-  decorators: [
-    (StoryComponent) => (
-      <Box width="225px">
-        <StoryComponent />
-      </Box>
-    ),
-  ],
+  render: () => (
+    <Box display="flex" flexDirection="column" gap="4" width="225px">
+      <PlanDisplay.Card>
+        <PlanDisplay.Header
+          subtitle="Esencial"
+          title={
+            <PlanDisplay.Price
+              price="$219.990"
+              previousPrice="$259.990"
+              period="+ IVA /mes"
+            />
+          }
+        />
+      </PlanDisplay.Card>
+      <PlanDisplay.Card>
+        <PlanDisplay.Header
+          subtitle="Avanzado"
+          title={
+            <PlanDisplay.Price
+              price="$219.990"
+              period="IVA incluido y facturación mensual con descuento"
+            />
+          }
+        />
+      </PlanDisplay.Card>
+      <PlanDisplay.Card>
+        <PlanDisplay.Header
+          subtitle="Evolución"
+          title={<PlanDisplay.Price price="Consultar precio personalizado" />}
+        />
+      </PlanDisplay.Card>
+    </Box>
+  ),
 };
