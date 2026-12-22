@@ -5,7 +5,7 @@ import { PropsWithChildren, ReactNode } from "react";
  */
 export interface PlanDisplayCardHeaderProperties {
   /**
-   * Supporting text rendered above the title (e.g. the plan family name).
+   * Plan name, rendered above the title as the level 3 heading of the card.
    */
   subtitle: string;
   /**

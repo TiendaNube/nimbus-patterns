@@ -19,10 +19,11 @@ $ npm install @nimbus-ds/plan-display
   border, or `gradient` for the gradient background variant. The legacy `highlighted` prop remains
   temporarily available for backwards compatibility, but is deprecated and will be removed in a
   future major release.
-- `PlanDisplay.Header` — renders the plan `subtitle` and `title`. Pass an optional `tag` slot (e.g. a
-  `<Tag>` like `"Plan actual"`) shown to the right of the subtitle.
+- `PlanDisplay.Header` — renders the plan `subtitle` and `title`. The `subtitle` is the plan name and the
+  level 3 heading of the card. Pass an optional `tag` slot (e.g. a `<Tag>` like `"Plan actual"`) shown to
+  the right of the subtitle.
 - `PlanDisplay.Price` — renders the `price` and optional `previousPrice` (line-through), `period`
-  (e.g. `"/mes"`) and `annualNote`. Typically passed as the Header `title`.
+  (e.g. `"/mes"`) and `annualNote`. Typically passed as the Header `title`. The price is not a heading.
 - `PlanDisplay.Content` — wraps the plan bullets and supporting content.
 - `PlanDisplay.Bullet` — a feature row with an `icon`, optional `disabled` state and an optional inline
   `badge` slot (e.g. a `<Tag>` like `"Nuevo"`).

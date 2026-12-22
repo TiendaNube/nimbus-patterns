@@ -2,6 +2,13 @@
 
 PlanDisplay allows the user to present subscription plans and pricing. It features internal components to build plan cards with headers, prices, feature bullets, and footers — including featured-plan and gradient variants.
 
+## 2026-12-22 `1.2.3`
+
+#### 🐛 Bug fixes
+
+- Fixed the plan name (`subtitle`) of `PlanDisplay.Header` not being a heading, so screen reader users moving between headings heard the prices without their plan. It is now an `h3`, with the same look.
+- The `price` of `PlanDisplay.Price` is no longer exposed as a heading, with the same look. Tests that find it with `getByRole("heading")` need to look for its text instead.
+
 ## 2026-12-16 `1.2.2`
 
 #### 🐛 Bug fixes

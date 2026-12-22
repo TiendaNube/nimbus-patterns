@@ -26,7 +26,8 @@ const PlanDisplayCardPrice: React.FC<PlanDisplayCardPriceProps> = ({
   return (
     <Box display="flex" flexDirection="column" gap="2">
       <Box display="flex" alignItems="center" gap="0-5">
-        <Title as="h3" color="neutral-textHigh">
+        {/* Keeps the look of a title, but the heading of the card is the plan name. */}
+        <Title as="h3" role="presentation" color="neutral-textHigh">
           {price}
         </Title>
         {previousPrice && (

@@ -72,7 +72,7 @@
       "totalProps": 3,
       "props": [
         {
-          "description": "Supporting text rendered above the title (e.g. the plan family name).",
+          "description": "Plan name, rendered above the title as the level 3 heading of the card.",
           "type": "string",
           "title": "subtitle",
           "required": true

@@ -8,6 +8,7 @@ Nimbus is an open-source Design System created by Tiendanube / Nuvesmhop's team 
 
 - Fixed a stored XSS through link URLs and reverse tabnabbing on links opened in a new tab in `Editor` (`@nimbus-ds/editor`).
 - Fixed the icon alignment and the disabled contrast of `PlanDisplay.Bullet`, the previous price contrast of `PlanDisplay.Price`, and the content offset of `PlanDisplay.Card` with `ribbonLabel` or the deprecated `highlighted` (`@nimbus-ds/plan-display`). ([#265](https://github.com/TiendaNube/nimbus-patterns/pull/265) by [@noecondoleo](https://github.com/noecondoleo))
+- Fixed the plan name of `PlanDisplay.Header` not being a heading. It is now an `h3`, and the price of `PlanDisplay.Price` is no longer a heading (`@nimbus-ds/plan-display`).
 
 #### 🎉 New features
 
