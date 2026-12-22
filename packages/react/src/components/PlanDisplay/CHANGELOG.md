@@ -2,6 +2,12 @@
 
 PlanDisplay allows the user to present subscription plans and pricing. It features internal components to build plan cards with headers, prices, feature bullets, and footers — including featured-plan and gradient variants.
 
+## 2026-12-22 `1.2.3`
+
+#### 🐛 Bug fixes
+
+- Fixed the price row of `PlanDisplay.Price` breaking its parts inside when it does not fit the card, so long prices showed "+ IVA" over "/mes" or the currency sign over the amount. The row now wraps and moves whole parts to the next line. With room for the whole row, nothing changes. ([#267](https://github.com/TiendaNube/nimbus-patterns/pull/267) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-16 `1.2.2`
 
 #### 🐛 Bug fixes
