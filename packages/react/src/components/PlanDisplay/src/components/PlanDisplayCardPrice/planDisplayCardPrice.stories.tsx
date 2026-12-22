@@ -1,7 +1,7 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Text } from "@nimbus-ds/components";
+import { Box, Text } from "@nimbus-ds/components";
 import { PlanDisplay } from "../../PlanDisplay";
 
 const meta: Meta<typeof PlanDisplay.Price> = {
@@ -61,9 +61,9 @@ export const longPriceInNarrowCard: Story = {
   },
   decorators: [
     (StoryComponent) => (
-      <div style={{ width: 225 }}>
+      <Box width="225px">
         <StoryComponent />
-      </div>
+      </Box>
     ),
   ],
 };
