@@ -2,6 +2,13 @@
 
 PlanDisplay allows the user to present subscription plans and pricing. It features internal components to build plan cards with headers, prices, feature bullets, and footers — including featured-plan and gradient variants.
 
+## 2026-12-22 `1.2.4`
+
+#### 🐛 Bug fixes
+
+- Fixed the plan name in `PlanDisplay.Header` not being announced as a heading by screen readers. The look did not change. ([#268](https://github.com/TiendaNube/nimbus-patterns/pull/268) by [@noecondoleo](https://github.com/noecondoleo))
+- Removed the heading semantics from the price in `PlanDisplay.Price`, so each card has a single heading: its plan name. The look did not change. ([#268](https://github.com/TiendaNube/nimbus-patterns/pull/268) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-22 `1.2.3`
 
 #### 🐛 Bug fixes

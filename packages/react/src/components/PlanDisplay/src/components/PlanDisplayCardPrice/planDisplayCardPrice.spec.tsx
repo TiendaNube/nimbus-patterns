@@ -17,6 +17,12 @@ describe("GIVEN <PlanDisplayCardPrice />", () => {
       expect(screen.getByText("$999")).toBeDefined();
     });
 
+    it("SHOULD NOT expose the price as a heading", () => {
+      makeSut({ price: "$999" });
+
+      expect(screen.queryByRole("heading")).toBeNull();
+    });
+
     it("SHOULD render previousPrice, period and annualNote when provided", () => {
       makeSut({
         price: "$24.999",
