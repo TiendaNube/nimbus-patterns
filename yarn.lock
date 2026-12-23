@@ -3617,13 +3617,13 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@nimbus-ds/scripts@npm:^1.11.0":
-  version: 1.11.0
-  resolution: "@nimbus-ds/scripts@npm:1.11.0"
+"@nimbus-ds/scripts@npm:^1.12.1":
+  version: 1.12.1
+  resolution: "@nimbus-ds/scripts@npm:1.12.1"
   dependencies:
     change-case: ^4.1.2
     typescript-json-schema: ^0.55.0
-  checksum: 7bc63e89a4f924fa9324733980b36c40c73d002c6b928b488c88a61ce902452cf89ba51f58ad9153e6ba44b13d6363ed83b81ef313dbccb380ddf5371350419b
+  checksum: 1fbd369997b3df441f45bd01256143e4afac80cfc3214d6f144772372584d9cfca090f7eb23b3f041c4d38e35a29e7ce30bdde049eb92e20df448e62c91d68c2
   languageName: node
   linkType: hard
 
@@ -11861,7 +11861,7 @@ __metadata:
     "@mdx-js/react": ^3.0.0
     "@nimbus-ds/components": 5.74.0
     "@nimbus-ds/icons": ^1.28.0
-    "@nimbus-ds/scripts": ^1.11.0
+    "@nimbus-ds/scripts": ^1.12.1
     "@nimbus-ds/styles": 9.81.0
     "@nimbus-ds/tokens": ^9.8.0
     "@storybook/addon-docs": ^8.6.19

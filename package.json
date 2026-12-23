@@ -74,7 +74,7 @@
     "@mdx-js/react": "^3.0.0",
     "@nimbus-ds/components": "5.74.0",
     "@nimbus-ds/icons": "^1.28.0",
-    "@nimbus-ds/scripts": "^1.11.0",
+    "@nimbus-ds/scripts": "^1.12.1",
     "@nimbus-ds/styles": "9.81.0",
     "@nimbus-ds/tokens": "^9.8.0",
     "@storybook/addon-docs": "^8.6.19",
