@@ -1,6 +1,6 @@
 {
   "name": "@nimbus-ds/patterns",
-  "version": "1.43.3",
+  "version": "1.43.4",
   "license": "MIT",
   "source": "src/index.ts",
   "main": "dist/index.js",
